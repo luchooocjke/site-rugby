@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin — Ovalie Agency</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&family=Barlow+Condensed:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#05080f;--bg2:#0a0f1e;--bg3:#0f1628;--bg4:#141e35;--bg5:#1a2540;
+  --blue:#1347f5;--blue2:#2d5cff;--blue3:#5a80ff;
+  --sky:#9ab8ff;--white:#fff;--off:#f0f4ff;
+  --slate:#7a8baa;--sl:#b0bdda;
+  --red:#ef4444;--green:#22c55e;--amber:#f59e0b;
+  --bw:rgba(255,255,255,.06);--bd:rgba(19,71,245,.2);
+  --glass:rgba(19,71,245,.08);--tr:all .25s ease;
+  --fd:'Bebas Neue',sans-serif;--fc:'Barlow Condensed',sans-serif;--fb:'Inter',sans-serif;
+}
+html,body{height:100%}
+body{font-family:var(--fb);background:var(--bg);color:var(--white);overflow-x:hidden}
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:var(--bg2)}::-webkit-scrollbar-thumb{background:var(--blue);border-radius:2px}
+a{text-decoration:none;color:inherit}img{max-width:100%}
+
+/* LOGIN */
+#loginPage{position:fixed;inset:0;background:var(--bg);display:flex;align-items:center;justify-content:center;z-index:9999;background-image:radial-gradient(ellipse 60% 60% at 50% 50%,rgba(19,71,245,.12) 0%,transparent 70%)}
+#loginPage.gone{display:none}
+.lp-box{width:100%;max-width:420px;background:var(--bg2);border:1px solid var(--bw);border-radius:12px;padding:52px 44px;position:relative;overflow:hidden}
+.lp-box::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--blue),var(--blue3))}
+.lp-logo{font-family:var(--fd);font-size:2.2rem;letter-spacing:6px;text-align:center;margin-bottom:4px}
+.lp-logo span{color:var(--sky)}
+.lp-sub{font-family:var(--fc);font-size:.7rem;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--slate);text-align:center;margin-bottom:40px}
+.lp-box label{display:block;font-family:var(--fc);font-size:.7rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--slate);margin-bottom:8px}
+.lp-box input[type=password]{width:100%;background:var(--bg3);border:1px solid var(--bw);border-radius:5px;padding:13px 16px;color:#fff;font-family:var(--fb);font-size:.95rem;outline:none;transition:var(--tr);margin-bottom:20px}
+.lp-box input[type=password]:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(19,71,245,.15)}
+#loginErr{font-size:.82rem;color:var(--red);text-align:center;min-height:20px;margin-bottom:14px;font-family:var(--fc);letter-spacing:1px}
+.lp-btn{width:100%;padding:14px;background:var(--blue);color:#fff;border:none;border-radius:5px;font-family:var(--fc);font-size:1rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;cursor:pointer;transition:var(--tr)}
+.lp-btn:hover{background:var(--blue2);transform:translateY(-1px)}
+
+/* LAYOUT */
+#app{display:none;height:100vh;flex-direction:column}
+#app.show{display:flex}
+
+/* TOPBAR */
+.topbar{height:56px;background:var(--bg2);border-bottom:1px solid var(--bw);display:flex;align-items:center;justify-content:space-between;padding:0 24px;flex-shrink:0}
+.tb-left{display:flex;align-items:center;gap:14px}
+.tb-logo{font-family:var(--fd);font-size:1.3rem;letter-spacing:4px}
+.tb-logo span{color:var(--sky)}
+.tb-badge{font-family:var(--fc);font-size:.62rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;background:var(--glass);border:1px solid var(--bd);border-radius:3px;padding:3px 10px;color:var(--blue3)}
+.tb-right{display:flex;align-items:center;gap:12px}
+.tb-link{display:flex;align-items:center;gap:7px;font-family:var(--fc);font-size:.78rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--sl);transition:var(--tr);padding:7px 14px;border-radius:4px;border:1px solid transparent}
+.tb-link:hover{color:#fff;border-color:var(--bw);background:var(--bg3)}
+.tb-logout{color:var(--red);border-color:rgba(239,68,68,.2)}
+.tb-logout:hover{background:rgba(239,68,68,.08);color:var(--red);border-color:rgba(239,68,68,.4)}
+
+/* BODY */
+.body{display:flex;flex:1;overflow:hidden}
+
+/* SIDEBAR */
+.sb{width:220px;flex-shrink:0;background:var(--bg2);border-right:1px solid var(--bw);display:flex;flex-direction:column;overflow-y:auto;padding:16px 0}
+.sb-section{padding:6px 16px 4px;font-family:var(--fc);font-size:.6rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--slate);margin-top:12px}
+.sb-item{display:flex;align-items:center;gap:11px;padding:10px 16px;margin:2px 8px;border-radius:6px;font-family:var(--fb);font-size:.88rem;font-weight:500;color:var(--sl);transition:var(--tr);cursor:pointer;border:1px solid transparent}
+.sb-item i{width:16px;text-align:center;font-size:.9rem;color:var(--slate);transition:var(--tr)}
+.sb-item:hover{background:var(--bg3);color:#fff;border-color:var(--bw)}
+.sb-item:hover i{color:var(--blue3)}
+.sb-item.active{background:var(--glass);border-color:var(--bd);color:#fff}
+.sb-item.active i{color:var(--blue3)}
+
+/* MAIN */
+.main{flex:1;overflow-y:auto;padding:0}
+.page{display:none;padding:32px 36px}
+.page.active{display:block}
+
+/* PAGE HEADER */
+.ph{margin-bottom:28px;padding-bottom:20px;border-bottom:1px solid var(--bw)}
+.ph-eyebrow{font-family:var(--fc);font-size:.68rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--blue3);margin-bottom:6px}
+.ph-ttl{font-family:var(--fd);font-size:2.2rem;letter-spacing:3px}
+.ph-sub{font-size:.88rem;color:var(--sl);margin-top:4px}
+
+/* CARDS / GRID */
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:28px}
+.stat-card{background:var(--bg2);border:1px solid var(--bw);border-radius:10px;padding:22px 20px;position:relative;overflow:hidden;transition:var(--tr)}
+.stat-card:hover{border-color:var(--bd)}
+.stat-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--blue),var(--blue3))}
+.stat-val{font-family:var(--fd);font-size:2.6rem;letter-spacing:2px;line-height:1;color:#fff;margin-bottom:4px}
+.stat-lbl{font-family:var(--fc);font-size:.7rem;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--slate)}
+.stat-ico{position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:2rem;color:var(--glass);color:rgba(19,71,245,.15)}
+
+/* FORMS */
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form-grid.cols-3{grid-template-columns:1fr 1fr 1fr}
+.form-grid.cols-1{grid-template-columns:1fr}
+.form-group{display:flex;flex-direction:column;gap:7px}
+.form-group.full{grid-column:1/-1}
+.form-group label{font-family:var(--fc);font-size:.68rem;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--slate)}
+.form-group input,.form-group select,.form-group textarea{background:var(--bg3);border:1px solid var(--bw);border-radius:5px;padding:10px 14px;color:#fff;font-family:var(--fb);font-size:.9rem;outline:none;transition:var(--tr);width:100%}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(19,71,245,.12)}
+.form-group textarea{resize:vertical;min-height:90px;line-height:1.6}
+.form-group select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%237a8baa' d='M6 8L1 3h10z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
+.form-hint{font-size:.78rem;color:var(--slate)}
+
+/* RANGE SLIDERS */
+.slider-wrap{display:flex;align-items:center;gap:14px}
+.slider-wrap input[type=range]{flex:1;appearance:none;height:3px;border-radius:2px;background:var(--bg4);outline:none}
+.slider-wrap input[type=range]::-webkit-slider-thumb{appearance:none;width:16px;height:16px;border-radius:50%;background:var(--blue);cursor:pointer;box-shadow:0 0 8px rgba(19,71,245,.5)}
+.slider-val{font-family:var(--fd);font-size:1.1rem;letter-spacing:1px;color:var(--sky);min-width:44px;text-align:right}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 22px;border-radius:5px;font-family:var(--fc);font-size:.85rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:var(--tr);border:none}
+.btn-primary{background:var(--blue);color:#fff}
+.btn-primary:hover{background:var(--blue2);transform:translateY(-1px)}
+.btn-ghost{background:transparent;color:var(--sl);border:1px solid var(--bw)}
+.btn-ghost:hover{border-color:var(--blue3);color:var(--blue3)}
+.btn-danger{background:rgba(239,68,68,.1);color:var(--red);border:1px solid rgba(239,68,68,.25)}
+.btn-danger:hover{background:rgba(239,68,68,.2)}
+.btn-sm{padding:7px 14px;font-size:.75rem}
+.btn-icon{padding:8px;border-radius:5px;font-size:.85rem}
+
+/* PANEL */
+.panel{background:var(--bg2);border:1px solid var(--bw);border-radius:10px;overflow:hidden;margin-bottom:24px}
+.panel-head{display:flex;align-items:center;justify-content:space-between;padding:18px 22px;border-bottom:1px solid var(--bw);background:var(--bg3)}
+.panel-title{font-family:var(--fc);font-size:.8rem;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:#fff;display:flex;align-items:center;gap:10px}
+.panel-title i{color:var(--blue3)}
+.panel-body{padding:22px}
+
+/* TABLE */
+.tbl{width:100%;border-collapse:collapse}
+.tbl th{font-family:var(--fc);font-size:.65rem;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--slate);padding:10px 14px;text-align:left;border-bottom:1px solid var(--bw)}
+.tbl td{padding:12px 14px;border-bottom:1px solid rgba(255,255,255,.04);font-size:.88rem;vertical-align:middle}
+.tbl tr:last-child td{border-bottom:none}
+.tbl tr:hover td{background:rgba(255,255,255,.02)}
+.tbl-actions{display:flex;gap:6px}
+.pl-avatar{width:40px;height:40px;border-radius:6px;object-fit:cover;display:block}
+.pl-initials{width:40px;height:40px;border-radius:6px;background:var(--bg4);display:flex;align-items:center;justify-content:center;font-family:var(--fd);font-size:1rem;color:var(--blue3);border:1px solid var(--bd)}
+.pos-badge{display:inline-block;padding:2px 8px;border-radius:3px;font-family:var(--fc);font-size:.65rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;background:var(--glass);border:1px solid var(--bd);color:var(--blue3)}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(5,8,15,.85);backdrop-filter:blur(8px);z-index:1000;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .25s ease}
+.modal-overlay.open{opacity:1;pointer-events:all}
+.modal{background:var(--bg2);border:1px solid var(--bw);border-radius:12px;width:100%;max-width:640px;max-height:90vh;overflow-y:auto;position:relative;transform:translateY(20px);transition:transform .25s ease}
+.modal-overlay.open .modal{transform:translateY(0)}
+.modal-head{display:flex;align-items:center;justify-content:space-between;padding:22px 26px;border-bottom:1px solid var(--bw);position:sticky;top:0;background:var(--bg2);z-index:1}
+.modal-ttl{font-family:var(--fd);font-size:1.6rem;letter-spacing:3px}
+.modal-close{width:32px;height:32px;border:1px solid var(--bw);border-radius:5px;background:var(--bg3);color:var(--sl);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:var(--tr);font-size:.85rem}
+.modal-close:hover{border-color:var(--red);color:var(--red)}
+.modal-body{padding:26px}
+.modal-foot{padding:18px 26px;border-top:1px solid var(--bw);display:flex;gap:10px;justify-content:flex-end;background:var(--bg3);position:sticky;bottom:0}
+
+/* PHOTO UPLOAD */
+.photo-upload{display:flex;align-items:center;gap:16px}
+.photo-preview{width:80px;height:80px;border-radius:8px;object-fit:cover;border:1.5px solid var(--bd);background:var(--bg3);display:flex;align-items:center;justify-content:center;font-size:1.8rem;color:var(--slate);overflow:hidden;flex-shrink:0}
+.photo-preview img{width:100%;height:100%;object-fit:cover}
+.photo-actions{display:flex;flex-direction:column;gap:8px}
+.photo-input{display:none}
+.photo-label{display:inline-flex;align-items:center;gap:7px;padding:9px 18px;border-radius:5px;font-family:var(--fc);font-size:.78rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:var(--tr);background:var(--glass);border:1px solid var(--bd);color:var(--blue3)}
+.photo-label:hover{background:var(--blue);border-color:var(--blue);color:#fff}
+.photo-remove{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:5px;font-family:var(--fc);font-size:.72rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;transition:var(--tr);background:transparent;border:1px solid rgba(239,68,68,.2);color:var(--red)}
+.photo-remove:hover{background:rgba(239,68,68,.1)}
+
+/* SECTION TOGGLES */
+.sec-list{display:flex;flex-direction:column;gap:0}
+.sec-row{display:flex;align-items:center;justify-content:space-between;padding:16px 22px;border-bottom:1px solid var(--bw);transition:var(--tr)}
+.sec-row:last-child{border-bottom:none}
+.sec-row:hover{background:rgba(255,255,255,.02)}
+.sec-info{display:flex;flex-direction:column;gap:3px}
+.sec-name{font-weight:600;font-size:.92rem}
+.sec-desc{font-size:.8rem;color:var(--sl)}
+.toggle{position:relative;width:46px;height:24px;flex-shrink:0}
+.toggle input{opacity:0;width:0;height:0}
+.toggle-track{position:absolute;inset:0;background:var(--bg4);border-radius:12px;cursor:pointer;transition:var(--tr);border:1px solid var(--bw)}
+.toggle input:checked+.toggle-track{background:var(--blue);border-color:var(--blue)}
+.toggle-thumb{position:absolute;width:18px;height:18px;background:#fff;border-radius:50%;top:2px;left:2px;transition:var(--tr);pointer-events:none}
+.toggle input:checked~.toggle-thumb{left:24px}
+
+/* DESIGN SECTION */
+.font-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:24px}
+.font-option{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border:1.5px solid var(--bw);border-radius:8px;cursor:pointer;transition:var(--tr)}
+.font-option:hover{border-color:var(--bd)}
+.font-option.selected{border-color:var(--blue);background:var(--glass)}
+.font-option-name{font-size:.88rem;color:#fff}
+.font-option-preview{font-size:1.1rem;color:var(--sl)}
+.size-group{margin-bottom:20px}
+.size-label{font-family:var(--fc);font-size:.7rem;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--slate);margin-bottom:10px;display:block}
+
+/* TABS */
+.tabs{display:flex;gap:0;border-bottom:1px solid var(--bw);margin-bottom:24px;flex-wrap:wrap}
+.tab{padding:10px 20px;font-family:var(--fc);font-size:.78rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--slate);cursor:pointer;transition:var(--tr);border-bottom:2px solid transparent;margin-bottom:-1px}
+.tab:hover{color:var(--sl)}
+.tab.active{color:#fff;border-bottom-color:var(--blue)}
+.tab-panel{display:none}
+.tab-panel.active{display:block}
+
+/* TEXT SECTION EDITOR */
+.text-sec{margin-bottom:32px}
+.text-sec-head{display:flex;align-items:center;gap:10px;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--bw)}
+.text-sec-head i{color:var(--blue3);font-size:1rem}
+.text-sec-head span{font-family:var(--fc);font-size:.78rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#fff}
+
+/* TOAST */
+#toast{position:fixed;bottom:28px;right:28px;z-index:9999;display:flex;flex-direction:column;gap:10px}
+.toast-msg{display:flex;align-items:center;gap:12px;padding:12px 20px;border-radius:7px;font-family:var(--fc);font-size:.82rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;transform:translateX(120%);transition:transform .3s ease;pointer-events:none}
+.toast-msg.show{transform:translateX(0)}
+.toast-ok{background:var(--blue);color:#fff;box-shadow:0 8px 30px rgba(19,71,245,.4)}
+.toast-err{background:var(--red);color:#fff;box-shadow:0 8px 30px rgba(239,68,68,.3)}
+
+/* EMPTY */
+.empty{text-align:center;padding:60px 20px;color:var(--slate)}
+.empty i{font-size:2.5rem;margin-bottom:14px;display:block;color:var(--bg4)}
+.empty p{font-size:.9rem}
+
+/* CONFIRM */
+.confirm-overlay{position:fixed;inset:0;background:rgba(5,8,15,.85);backdrop-filter:blur(6px);z-index:2000;display:none;align-items:center;justify-content:center}
+.confirm-overlay.open{display:flex}
+.confirm-box{background:var(--bg2);border:1px solid var(--bw);border-radius:10px;padding:36px;max-width:380px;text-align:center}
+.confirm-ico{font-size:2.4rem;color:var(--red);margin-bottom:14px}
+.confirm-ttl{font-family:var(--fd);font-size:1.6rem;letter-spacing:2px;margin-bottom:8px}
+.confirm-msg{font-size:.88rem;color:var(--sl);margin-bottom:28px}
+.confirm-btns{display:flex;gap:10px;justify-content:center}
+
+/* RESPONSIVE TWEAKS */
+@media(max-width:900px){
+  .sb{width:180px}
+  .stat-grid{grid-template-columns:1fr 1fr}
+  .form-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="loginPage">
+  <div class="lp-box">
+    <div class="lp-logo">OVALIE<span>.</span></div>
+    <div class="lp-sub">Accès administration</div>
+    <label>Mot de passe</label>
+    <input type="password" id="loginPwd" placeholder="••••••••••" autocomplete="current-password">
+    <div id="loginErr"></div>
+    <button class="lp-btn" onclick="doLogin()">Connexion</button>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app">
+
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div class="tb-left">
+      <div class="tb-logo">OVALIE<span>.</span></div>
+      <div class="tb-badge">Admin</div>
+    </div>
+    <div class="tb-right">
+      <a href="index.html" target="_blank" class="tb-link"><i class="fas fa-external-link-alt"></i> Voir le site</a>
+      <button class="tb-link" onclick="exportSite()" style="color:#22c55e;border-color:rgba(34,197,94,.25)" id="exportBtn"><i class="fas fa-download"></i> Exporter le site</button>
+      <button class="tb-link tb-logout" onclick="doLogout()"><i class="fas fa-sign-out-alt"></i> Déconnexion</button>
+    </div>
+  </div>
+
+  <div class="body">
+    <!-- SIDEBAR -->
+    <nav class="sb">
+      <div class="sb-section">Vue d'ensemble</div>
+      <div class="sb-item active" data-page="dashboard"><i class="fas fa-chart-line"></i> Tableau de bord</div>
+
+      <div class="sb-section">Contenu</div>
+      <div class="sb-item" data-page="joueurs"><i class="fas fa-users"></i> Joueurs</div>
+      <div class="sb-item" data-page="actus"><i class="fas fa-newspaper"></i> Actualités</div>
+
+      <div class="sb-section">Personnalisation</div>
+      <div class="sb-item" data-page="textes"><i class="fas fa-pen"></i> Textes</div>
+      <div class="sb-item" data-page="design"><i class="fas fa-palette"></i> Design</div>
+      <div class="sb-item" data-page="sections"><i class="fas fa-layer-group"></i> Sections</div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+
+      <!-- DASHBOARD -->
+      <div class="page active" id="page-dashboard">
+        <div class="ph">
+          <div class="ph-eyebrow">Vue d'ensemble</div>
+          <div class="ph-ttl">TABLEAU DE BORD</div>
+          <div class="ph-sub">Bienvenue dans l'administration d'Ovalie Agency</div>
+        </div>
+        <div class="stat-grid">
+          <div class="stat-card">
+            <div class="stat-val" id="db-players">0</div>
+            <div class="stat-lbl">Joueurs</div>
+            <i class="fas fa-users stat-ico"></i>
+          </div>
+          <div class="stat-card">
+            <div class="stat-val" id="db-news">0</div>
+            <div class="stat-lbl">Actualités</div>
+            <i class="fas fa-newspaper stat-ico"></i>
+          </div>
+          <div class="stat-card">
+            <div class="stat-val" id="db-photos">0</div>
+            <div class="stat-lbl">Avec photo</div>
+            <i class="fas fa-image stat-ico"></i>
+          </div>
+          <div class="stat-card">
+            <div class="stat-val" id="db-sections">0</div>
+            <div class="stat-lbl">Sections actives</div>
+            <i class="fas fa-layer-group stat-ico"></i>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+          <div class="panel">
+            <div class="panel-head"><div class="panel-title"><i class="fas fa-users"></i> Derniers joueurs</div><button class="btn btn-primary btn-sm" onclick="nav('joueurs')">Gérer</button></div>
+            <div class="panel-body" id="db-recent-players"></div>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><div class="panel-title"><i class="fas fa-newspaper"></i> Dernières actus</div><button class="btn btn-primary btn-sm" onclick="nav('actus')">Gérer</button></div>
+            <div class="panel-body" id="db-recent-news"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- JOUEURS -->
+      <div class="page" id="page-joueurs">
+        <div class="ph">
+          <div class="ph-eyebrow">Gestion</div>
+          <div class="ph-ttl">JOUEURS</div>
+          <div class="ph-sub">Ajouter, modifier ou supprimer des joueurs de l'effectif</div>
+        </div>
+        <div class="panel">
+          <div class="panel-head">
+            <div class="panel-title"><i class="fas fa-users"></i> Effectif <span id="pl-count-badge" style="font-family:var(--fb);font-size:.8rem;color:var(--slate);font-weight:400;letter-spacing:0"></span></div>
+            <button class="btn btn-primary" onclick="openPlayerModal()"><i class="fas fa-plus"></i> Ajouter</button>
+          </div>
+          <div class="panel-body" style="padding:0">
+            <table class="tbl">
+              <thead>
+                <tr>
+                  <th>Photo</th>
+                  <th>Joueur</th>
+                  <th>Poste</th>
+                  <th>Club</th>
+                  <th>Âge</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="plTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ACTUS -->
+      <div class="page" id="page-actus">
+        <div class="ph">
+          <div class="ph-eyebrow">Gestion</div>
+          <div class="ph-ttl">ACTUALITÉS</div>
+          <div class="ph-sub">Gérer les articles et annonces publiés sur le site</div>
+        </div>
+        <div class="panel">
+          <div class="panel-head">
+            <div class="panel-title"><i class="fas fa-newspaper"></i> Articles <span id="news-count-badge" style="font-family:var(--fb);font-size:.8rem;color:var(--slate);font-weight:400;letter-spacing:0"></span></div>
+            <button class="btn btn-primary" onclick="openNewsModal()"><i class="fas fa-plus"></i> Ajouter</button>
+          </div>
+          <div class="panel-body" style="padding:0">
+            <table class="tbl">
+              <thead>
+                <tr>
+                  <th>Emoji</th>
+                  <th>Titre</th>
+                  <th>Catégorie</th>
+                  <th>Date</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="newsTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TEXTES -->
+      <div class="page" id="page-textes">
+        <div class="ph">
+          <div class="ph-eyebrow">Personnalisation</div>
+          <div class="ph-ttl">TEXTES DU SITE</div>
+          <div class="ph-sub">Modifiez tous les textes affichés sur le site</div>
+        </div>
+        <div class="tabs" id="textTabs">
+          <div class="tab active" data-tab="t-hero">Hero</div>
+          <div class="tab" data-tab="t-agence">L'Agence</div>
+          <div class="tab" data-tab="t-effectif">Effectif</div>
+          <div class="tab" data-tab="t-expertise">Expertise</div>
+          <div class="tab" data-tab="t-actus">Actualités</div>
+          <div class="tab" data-tab="t-contact">Contact</div>
+          <div class="tab" data-tab="t-footer">Footer</div>
+        </div>
+
+        <!-- HERO -->
+        <div class="tab-panel active" id="t-hero">
+          <div class="panel"><div class="panel-head"><div class="panel-title"><i class="fas fa-flag"></i> Section Hero</div></div>
+          <div class="panel-body">
+            <div style="margin-bottom:22px;padding-bottom:20px;border-bottom:1px solid var(--bw)">
+              <div style="font-family:var(--fc);font-size:.68rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--slate);margin-bottom:12px">Photo d'arrière-plan</div>
+              <div class="photo-upload">
+                <div class="photo-preview" id="heroPhotoPreview" style="width:120px;height:72px;border-radius:6px"><i class="fas fa-image"></i></div>
+                <div class="photo-actions">
+                  <label class="photo-label" for="heroPhotoInput"><i class="fas fa-upload"></i> Choisir une photo</label>
+                  <input type="file" class="photo-input" id="heroPhotoInput" accept="image/*" onchange="handleHeroPhoto(this)">
+                  <button class="photo-remove" id="heroPhotoRemoveBtn" onclick="removeHeroPhoto()" style="display:none"><i class="fas fa-trash-alt"></i> Supprimer</button>
+                </div>
+              </div>
+              <p class="form-hint" style="margin-top:10px">Apparaît en arrière-plan du hero, sous le dégradé sombre. Format paysage recommandé.</p>
+            </div>
+            <div class="form-grid cols-1" style="margin-bottom:16px">
+              <div class="form-group"><label>Badge (bandeau haut)</label><input type="text" id="txt-heroBadge"></div>
+            </div>
+            <div class="form-grid" style="margin-bottom:16px">
+              <div class="form-group"><label>Titre ligne 1</label><input type="text" id="txt-heroL1"></div>
+              <div class="form-group"><label>Titre ligne 2</label><input type="text" id="txt-heroL2"></div>
+              <div class="form-group"><label>Titre ligne 3</label><input type="text" id="txt-heroL3"></div>
+              <div class="form-group"><label>Titre ligne 4</label><input type="text" id="txt-heroL4"></div>
+            </div>
+            <div class="form-grid cols-1" style="margin-bottom:16px">
+              <div class="form-group"><label>Sous-titre</label><textarea id="txt-heroSub"></textarea></div>
+            </div>
+            <div class="form-grid" style="margin-bottom:16px">
+              <div class="form-group"><label>Bouton principal</label><input type="text" id="txt-heroBtn1"></div>
+              <div class="form-group"><label>Bouton secondaire</label><input type="text" id="txt-heroBtn2"></div>
+            </div>
+            <div style="border-top:1px solid var(--bw);padding-top:20px;margin-top:4px">
+              <div style="font-family:var(--fc);font-size:.68rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--slate);margin-bottom:14px">Statistiques</div>
+              <div class="form-grid">
+                <div class="form-group"><label>Stat 1 — Valeur</label><input type="text" id="txt-hS1v"></div>
+                <div class="form-group"><label>Stat 1 — Label</label><input type="text" id="txt-hS1l"></div>
+                <div class="form-group"><label>Stat 2 — Valeur</label><input type="text" id="txt-hS2v"></div>
+                <div class="form-group"><label>Stat 2 — Label</label><input type="text" id="txt-hS2l"></div>
+                <div class="form-group"><label>Stat 3 — Valeur</label><input type="text" id="txt-hS3v"></div>
+                <div class="form-group"><label>Stat 3 — Label</label><input type="text" id="txt-hS3l"></div>
+                <div class="form-group"><label>Stat 4 — Valeur</label><input type="text" id="txt-hS4v"></div>
+                <div class="form-group"><label>Stat 4 — Label</label><input type="text" id="txt-hS4l"></div>
+              </div>
+            </div>
+          </div></div>
+          <div style="display:flex;justify-content:flex-end"><button class="btn btn-primary" onclick="saveTexts()"><i class="fas fa-save"></i> Enregistrer</button></div>
+        </div>
+
+        <!-- AGENCE -->
+        <div class="tab-panel" id="t-agence">
+          <div class="panel"><div class="panel-head"><div class="panel-title"><i class="fas fa-building"></i> Section L'Agence</div></div>
+          <div class="panel-body">
+            <div style="margin-bottom:22px;padding-bottom:20px;border-bottom:1px solid var(--bw)">
+              <div style="font-family:var(--fc);font-size:.68rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--slate);margin-bottom:12px">Photo de la section</div>
+              <div class="photo-upload">
+                <div class="photo-preview" id="agPhotoPreview" style="width:120px;height:80px;border-radius:6px"><i class="fas fa-image"></i></div>
+                <div class="photo-actions">
+                  <label class="photo-label" for="agPhotoInput"><i class="fas fa-upload"></i> Choisir une photo</label>
+                  <input type="file" class="photo-input" id="agPhotoInput" accept="image/*" onchange="handleAgPhoto(this)">
+                  <button class="photo-remove" id="agPhotoRemoveBtn" onclick="removeAgPhoto()" style="display:none"><i class="fas fa-trash-alt"></i> Supprimer</button>
+                </div>
+              </div>
+              <p class="form-hint" style="margin-top:10px">Apparaît dans la carte visuelle de la section L'Agence. Format 16/10 recommandé.</p>
+            </div>
+            <div class="form-grid" style="margin-bottom:16px">
+              <div class="form-group"><label>Eyebrow (petit titre)</label><input type="text" id="txt-agEy"></div>
+              <div class="form-group"><label>Année fondation</label><input type="text" id="txt-agYear"></div>
+            </div>
+            <div class="form-grid cols-1" style="margin-bottom:16px">
+              <div class="form-group"><label>Grand titre</label><input type="text" id="txt-agTtl"></div>
+              <div class="form-group"><label>Paragraphe 1</label><textarea id="txt-agT1"></textarea></div>
+              <div class="form-group"><label>Paragraphe 2</label><textarea id="txt-agT2"></textarea></div>
+            </div>
+            <div style="border-top:1px solid var(--bw);padding-top:20px;margin-top:4px">
+              <div style="font-family:var(--fc);font-size:.68rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--slate);margin-bottom:14px">Valeurs</div>
+              <div class="form-grid">
+                <div class="form-group"><label>Valeur 1 — Titre</label><input type="text" id="txt-agV1t"></div>
+                <div class="form-group"><label>Valeur 1 — Sous-titre</label><input type="text" id="txt-agV1s"></div>
+                <div class="form-group"><label>Valeur 2 — Titre</label><input type="text" id="txt-agV2t"></div>
+                <div class="form-group"><label>Valeur 2 — Sous-titre</label><input type="text" id="txt-agV2s"></div>
+                <div class="form-group"><label>Valeur 3 — Titre</label><input type="text" id="txt-agV3t"></div>
+                <div class="form-group"><label>Valeur 3 — Sous-titre</label><input type="text" id="txt-agV3s"></div>
+              </div>
+            </div>
+          </div></div>
+          <div style="display:flex;justify-content:flex-end"><button class="btn btn-primary" onclick="saveTexts()"><i class="fas fa-save"></i> Enregistrer</button></div>
+        </div>
+
+        <!-- EFFECTIF -->
+        <div class="tab-panel" id="t-effectif">
+          <div class="panel"><div class="panel-head"><div class="panel-title"><i class="fas fa-users"></i> Section Effectif</div></div>
+          <div class="panel-body">
+            <div class="form-grid">
+              <div class="form-group"><label>Eyebrow (petit titre)</label><input type="text" id="txt-effEy"></div>
+              <div class="form-group"><label>Grand titre</label><input type="text" id="txt-effTtl"></div>
+            </div>
+          </div></div>
+          <div style="display:flex;justify-content:flex-end"><button class="btn btn-primary" onclick="saveTexts()"><i class="fas fa-save"></i> Enregistrer</button></div>
+        </div>
+
+        <!-- EXPERTISE -->
+        <div class="tab-panel" id="t-expertise">
+          <div class="panel"><div class="panel-head"><div class="panel-title"><i class="fas fa-star"></i> Section Expertise</div></div>
+          <div class="panel-body">
+            <div class="form-grid" style="margin-bottom:16px">
+              <div class="form-group"><label>Eyebrow (petit titre)</label><input type="text" id="txt-expEy"></div>
+              <div class="form-group"><label>Grand titre</label><input type="text" id="txt-expTtl"></div>
+            </div>
+            <div class="form-grid cols-1" style="margin-bottom:16px">
+              <div class="form-group"><label>Sous-titre</label><textarea id="txt-expSub" style="min-height:70px"></textarea></div>
+            </div>
+            <div style="border-top:1px solid var(--bw);padding-top:20px;margin-top:4px">
+              <div style="font-family:var(--fc);font-size:.68rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--slate);margin-bottom:14px">Cartes expertise</div>
+              <div class="form-grid">
+                <div class="form-group"><label>Expertise 1 — Titre</label><input type="text" id="txt-ex1t"></div>
+                <div class="form-group"><label>Expertise 1 — Description</label><textarea id="txt-ex1d" style="min-height:70px"></textarea></div>
+                <div class="form-group"><label>Expertise 2 — Titre</label><input type="text" id="txt-ex2t"></div>
+                <div class="form-group"><label>Expertise 2 — Description</label><textarea id="txt-ex2d" style="min-height:70px"></textarea></div>
+                <div class="form-group"><label>Expertise 3 — Titre</label><input type="text" id="txt-ex3t"></div>
+                <div class="form-group"><label>Expertise 3 — Description</label><textarea id="txt-ex3d" style="min-height:70px"></textarea></div>
+                <div class="form-group"><label>Expertise 4 — Titre</label><input type="text" id="txt-ex4t"></div>
+                <div class="form-group"><label>Expertise 4 — Description</label><textarea id="txt-ex4d" style="min-height:70px"></textarea></div>
+              </div>
+            </div>
+          </div></div>
+          <div style="display:flex;justify-content:flex-end"><button class="btn btn-primary" onclick="saveTexts()"><i class="fas fa-save"></i> Enregistrer</button></div>
+        </div>
+
+        <!-- ACTUS TEXT -->
+        <div class="tab-panel" id="t-actus">
+          <div class="panel"><div class="panel-head"><div class="panel-title"><i class="fas fa-newspaper"></i> Section Actualités</div></div>
+          <div class="panel-body">
+            <div class="form-grid">
+              <div class="form-group"><label>Eyebrow (petit titre)</label><input type="text" id="txt-actEy"></div>
+              <div class="form-group"><label>Grand titre</label><input type="text" id="txt-actTtl"></div>
+            </div>
+          </div></div>
+          <div style="display:flex;justify-content:flex-end"><button class="btn btn-primary" onclick="saveTexts()"><i class="fas fa-save"></i> Enregistrer</button></div>
+        </div>
+
+        <!-- CONTACT -->
+        <div class="tab-panel" id="t-contact">
+          <div class="panel"><div class="panel-head"><div class="panel-title"><i class="fas fa-envelope"></i> Section Contact</div></div>
+          <div class="panel-body">
+            <div class="form-grid" style="margin-bottom:16px">
+              <div class="form-group"><label>Eyebrow (petit titre)</label><input type="text" id="txt-rjEy"></div>
+              <div class="form-group"><label>Grand titre</label><input type="text" id="txt-rjTtl"></div>
+            </div>
+            <div class="form-grid cols-1" style="margin-bottom:16px">
+              <div class="form-group"><label>Sous-titre / Description</label><textarea id="txt-rjSub"></textarea></div>
+            </div>
+            <div class="form-grid cols-3">
+              <div class="form-group"><label>Email</label><input type="text" id="txt-rjEmail"></div>
+              <div class="form-group"><label>Téléphone</label><input type="text" id="txt-rjPhone"></div>
+              <div class="form-group"><label>Adresse</label><input type="text" id="txt-rjAddr"></div>
+            </div>
+          </div></div>
+          <div style="display:flex;justify-content:flex-end"><button class="btn btn-primary" onclick="saveTexts()"><i class="fas fa-save"></i> Enregistrer</button></div>
+        </div>
+
+        <!-- FOOTER -->
+        <div class="tab-panel" id="t-footer">
+          <div class="panel"><div class="panel-head"><div class="panel-title"><i class="fas fa-shoe-prints"></i> Footer</div></div>
+          <div class="panel-body">
+            <div class="form-grid cols-1">
+              <div class="form-group"><label>Texte de description</label><textarea id="txt-ftText"></textarea></div>
+              <div class="form-group"><label>Tag (mots-clés)</label><input type="text" id="txt-ftTag"></div>
+            </div>
+          </div></div>
+          <div style="display:flex;justify-content:flex-end"><button class="btn btn-primary" onclick="saveTexts()"><i class="fas fa-save"></i> Enregistrer</button></div>
+        </div>
+      </div>
+
+      <!-- DESIGN -->
+      <div class="page" id="page-design">
+        <div class="ph">
+          <div class="ph-eyebrow">Personnalisation</div>
+          <div class="ph-ttl">DESIGN</div>
+          <div class="ph-sub">Contrôlez les polices et les tailles de texte du site</div>
+        </div>
+
+        <div class="panel" style="margin-bottom:20px">
+          <div class="panel-head"><div class="panel-title"><i class="fas fa-font"></i> Police des titres (display)</div></div>
+          <div class="panel-body">
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px" id="fontDisplayGrid"></div>
+          </div>
+        </div>
+
+        <div class="panel" style="margin-bottom:20px">
+          <div class="panel-head"><div class="panel-title"><i class="fas fa-align-left"></i> Police du corps de texte</div></div>
+          <div class="panel-body">
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px" id="fontBodyGrid"></div>
+          </div>
+        </div>
+
+        <div class="panel" style="margin-bottom:20px">
+          <div class="panel-head"><div class="panel-title"><i class="fas fa-text-height"></i> Tailles de texte</div></div>
+          <div class="panel-body">
+            <div class="size-group">
+              <span class="size-label">Titre hero (grand titre principal)</span>
+              <div class="slider-wrap">
+                <input type="range" id="sl-fsHero" min="4" max="14" step="0.5">
+                <span class="slider-val" id="sv-fsHero"></span>
+              </div>
+            </div>
+            <div class="size-group">
+              <span class="size-label">Titres de sections</span>
+              <div class="slider-wrap">
+                <input type="range" id="sl-fsSec" min="2" max="8" step="0.25">
+                <span class="slider-val" id="sv-fsSec"></span>
+              </div>
+            </div>
+            <div class="size-group">
+              <span class="size-label">Corps de texte</span>
+              <div class="slider-wrap">
+                <input type="range" id="sl-fsBody" min="0.75" max="1.4" step="0.05">
+                <span class="slider-val" id="sv-fsBody"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex;justify-content:flex-end">
+          <button class="btn btn-primary" onclick="saveDesign()"><i class="fas fa-save"></i> Enregistrer le design</button>
+        </div>
+      </div>
+
+      <!-- SECTIONS -->
+      <div class="page" id="page-sections">
+        <div class="ph">
+          <div class="ph-eyebrow">Personnalisation</div>
+          <div class="ph-ttl">SECTIONS</div>
+          <div class="ph-sub">Activez ou désactivez les sections visibles sur le site</div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><div class="panel-title"><i class="fas fa-layer-group"></i> Gestion des sections</div></div>
+          <div class="sec-list">
+            <div class="sec-row">
+              <div class="sec-info"><div class="sec-name">L'Agence</div><div class="sec-desc">Présentation de l'agence, histoire, valeurs</div></div>
+              <label class="toggle"><input type="checkbox" id="sec-Agence" onchange="saveSections()"><div class="toggle-track"></div><div class="toggle-thumb"></div></label>
+            </div>
+            <div class="sec-row">
+              <div class="sec-info"><div class="sec-name">Effectif</div><div class="sec-desc">Liste des joueurs représentés</div></div>
+              <label class="toggle"><input type="checkbox" id="sec-Effectif" onchange="saveSections()"><div class="toggle-track"></div><div class="toggle-thumb"></div></label>
+            </div>
+            <div class="sec-row">
+              <div class="sec-info"><div class="sec-name">Expertise</div><div class="sec-desc">Services et domaines d'intervention</div></div>
+              <label class="toggle"><input type="checkbox" id="sec-Expertise" onchange="saveSections()"><div class="toggle-track"></div><div class="toggle-thumb"></div></label>
+            </div>
+            <div class="sec-row">
+              <div class="sec-info"><div class="sec-name">Actualités</div><div class="sec-desc">Articles et annonces de l'agence</div></div>
+              <label class="toggle"><input type="checkbox" id="sec-Actus" onchange="saveSections()"><div class="toggle-track"></div><div class="toggle-thumb"></div></label>
+            </div>
+            <div class="sec-row">
+              <div class="sec-info"><div class="sec-name">Contact / Rejoindre</div><div class="sec-desc">Formulaire et informations de contact</div></div>
+              <label class="toggle"><input type="checkbox" id="sec-Rejoindre" onchange="saveSections()"><div class="toggle-track"></div><div class="toggle-thumb"></div></label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<!-- PLAYER MODAL -->
+<div class="modal-overlay" id="playerModal">
+  <div class="modal">
+    <div class="modal-head">
+      <div class="modal-ttl" id="playerModalTtl">NOUVEAU JOUEUR</div>
+      <button class="modal-close" onclick="closePlayerModal()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body">
+      <div style="margin-bottom:22px">
+        <div style="font-family:var(--fc);font-size:.68rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--slate);margin-bottom:12px">Photo du joueur</div>
+        <div class="photo-upload">
+          <div class="photo-preview" id="playerPhotoPreview"><i class="fas fa-user"></i></div>
+          <div class="photo-actions">
+            <label class="photo-label" for="playerPhotoInput"><i class="fas fa-upload"></i> Choisir une photo</label>
+            <input type="file" class="photo-input" id="playerPhotoInput" accept="image/*" onchange="handlePhotoUpload(this)">
+            <button class="photo-remove" onclick="removePlayerPhoto()" id="playerPhotoRemoveBtn" style="display:none"><i class="fas fa-trash-alt"></i> Supprimer</button>
+          </div>
+        </div>
+      </div>
+      <div class="form-grid" style="margin-bottom:14px">
+        <div class="form-group"><label>Nom complet *</label><input type="text" id="pl-name" placeholder="Ex: Lucas Dupont"></div>
+        <div class="form-group"><label>Poste *</label>
+          <select id="pl-pos">
+            <option value="">-- Choisir --</option>
+            <optgroup label="Avants">
+              <option>Pilier</option><option>Talonneur</option><option>Deuxième ligne</option><option>Troisième ligne</option>
+            </optgroup>
+            <optgroup label="Demis">
+              <option>Demi de mêlée</option><option>Demi d'ouverture</option>
+            </optgroup>
+            <optgroup label="Trois-quarts">
+              <option>Centre</option><option>Ailier</option><option>Arrière</option>
+            </optgroup>
+          </select>
+        </div>
+        <div class="form-group"><label>Club actuel</label><input type="text" id="pl-club" placeholder="Ex: Stade Toulousain"></div>
+        <div class="form-group"><label>Âge</label><input type="number" id="pl-age" placeholder="Ex: 24" min="16" max="45"></div>
+      </div>
+      <div class="form-grid cols-1" style="margin-bottom:14px">
+        <div class="form-group"><label>Instagram (URL complète)</label><input type="text" id="pl-insta" placeholder="https://www.instagram.com/..."></div>
+        <div class="form-group"><label>Biographie</label><textarea id="pl-bio" placeholder="Courte description du joueur..."></textarea></div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" onclick="closePlayerModal()">Annuler</button>
+      <button class="btn btn-primary" onclick="savePlayer()"><i class="fas fa-save"></i> Enregistrer</button>
+    </div>
+  </div>
+</div>
+
+<!-- NEWS MODAL -->
+<div class="modal-overlay" id="newsModal">
+  <div class="modal">
+    <div class="modal-head">
+      <div class="modal-ttl" id="newsModalTtl">NOUVELLE ACTUALITÉ</div>
+      <button class="modal-close" onclick="closeNewsModal()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body">
+      <div class="form-grid cols-1" style="margin-bottom:14px">
+        <div class="form-group"><label>Titre *</label><input type="text" id="nw-title" placeholder="Ex: Signature au Top 14"></div>
+        <div class="form-group"><label>Extrait / Description</label><textarea id="nw-excerpt" placeholder="Résumé de l'actualité..."></textarea></div>
+      </div>
+      <div class="form-grid cols-3">
+        <div class="form-group"><label>Catégorie</label>
+          <select id="nw-cat">
+            <option>Transfert</option><option>Actualité</option><option>Agence</option><option>International</option><option>Performance</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Date</label><input type="date" id="nw-date"></div>
+        <div class="form-group"><label>Emoji</label><input type="text" id="nw-emoji" placeholder="🏆" maxlength="4"></div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" onclick="closeNewsModal()">Annuler</button>
+      <button class="btn btn-primary" onclick="saveNews()"><i class="fas fa-save"></i> Enregistrer</button>
+    </div>
+  </div>
+</div>
+
+<!-- CONFIRM -->
+<div class="confirm-overlay" id="confirmOverlay">
+  <div class="confirm-box">
+    <div class="confirm-ico"><i class="fas fa-trash-alt"></i></div>
+    <div class="confirm-ttl">CONFIRMER</div>
+    <div class="confirm-msg" id="confirmMsg">Voulez-vous vraiment supprimer cet élément ?</div>
+    <div class="confirm-btns">
+      <button class="btn btn-ghost" onclick="closeConfirm()">Annuler</button>
+      <button class="btn btn-danger" id="confirmOk">Supprimer</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast"></div>
+
+<script>
+/* ──────────────────────── DATA ──────────────────────── */
+const DEF_CFG = {
+  secAgence:true,secEffectif:true,secExpertise:true,secActus:true,secRejoindre:true,
+  fontDisplay:'Bebas Neue',fontBody:'Inter',fsHero:8,fsSec:4.5,fsBody:1.05,
+  heroBadge:'Agence certifiée — World Rugby',
+  heroL1:'VOTRE',heroL2:'CARRIÈRE,',heroL3:'NOTRE',heroL4:'AMBITION.',
+  heroSub:"Ovalie Agency est l'agence de référence pour les joueurs de rugby professionnels. Nous accompagnons votre carrière avec ambition, rigueur et passion.",
+  heroBtn1:"Voir l'effectif",heroBtn2:'Notre expertise',
+  hS1v:'25',hS1l:'Joueurs représentés',hS2v:'15',hS2l:'Clubs partenaires',
+  hS3v:'8',hS3l:"Années d'expérience",hS4v:'5',hS4l:'Pays couverts',
+  agEy:'Notre identité',agTtl:"L'AGENCE AU CŒUR DU RUGBY PROFESSIONNEL",
+  agT1:"Ovalie Agency est une agence sportive dédiée exclusivement au rugby professionnel. Fondée par d'anciens joueurs, nous comprenons les enjeux de la performance et de la carrière.",
+  agT2:"Notre réseau couvre les plus grandes compétitions — Top 14, Pro D2, Premiership, URC — et notre approche personnalisée garantit à chaque joueur un suivi sur mesure.",
+  agYear:'2016',agV1t:'Excellence',agV1s:"Des standards d'exception pour votre carrière",
+  agV2t:'Discrétion',agV2s:'Confidentialité et confiance absolues',
+  agV3t:'Performance',agV3s:'Des résultats concrets, des contrats gagnants',
+  effEy:'Nos représentants',effTtl:'NOTRE EFFECTIF',
+  expEy:'Ce que nous faisons',expTtl:'NOTRE EXPERTISE',expSub:"Un accompagnement sur mesure pour chaque étape de votre parcours professionnel, de la négociation contractuelle à la gestion de votre image.",
+  ex1t:'Gestion de Carrière',ex1d:"Planification stratégique de votre trajectoire professionnelle, analyse des opportunités et conseils personnalisés.",
+  ex2t:'Négociation & Contrats',ex2d:"Expertise juridique et sportive pour obtenir les meilleures conditions contractuelles.",
+  ex3t:'Image & Marketing',ex3d:"Construction de votre image de marque, partenariats, présence digitale et médiatique.",
+  ex4t:'Réseau International',ex4d:"Accès exclusif à notre réseau de clubs et de dirigeants en Europe et à l'international.",
+  actEy:'Restez informés',actTtl:'ACTUALITÉS',
+  rjEy:'Nous rejoindre',rjTtl:'PRENONS CONTACT',
+  rjSub:"Vous êtes joueur et souhaitez être représenté ? Ou vous êtes un club à la recherche de profils ? Contactez-nous pour échanger.",
+  rjEmail:'contact@ovalie-agency.fr',rjPhone:'+33 6 XX XX XX XX',rjAddr:'France',
+  ftText:"L'excellence au service du rugby professionnel.",ftTag:'Rugby · Excellence · Ambition',
+};
+const DEF_PLAYERS=[
+  {id:1,name:'Lucas Martini',position:'Pilier',club:'Stade Toulousain',age:26,instagram:'',bio:'',photo:''},
+  {id:2,name:'Julien Costa',position:"Demi de mêlée",club:'Racing 92',age:23,instagram:'',bio:'',photo:''},
+  {id:3,name:'Baptiste Moreau',position:'Troisième ligne',club:'Clermont',age:28,instagram:'',bio:'',photo:''},
+  {id:4,name:'Théo Blanc',position:'Arrière',club:'La Rochelle',age:24,instagram:'',bio:'',photo:''},
+];
+const DEF_NEWS=[
+  {id:1,date:'2025-04-20',title:'Lucas Martini signe au Stade Toulousain',excerpt:'Après une saison remarquable, notre joueur Lucas Martini rejoint le champion en titre du Top 14.',category:'Transfert',emoji:'🏆'},
+  {id:2,date:'2025-03-15',title:'Julien Costa, révélation de la saison',excerpt:'Le jeune demi de mêlée représenté par notre agence s\'impose comme l\'une des révélations.',category:'Actualité',emoji:'⭐'},
+  {id:3,date:'2025-02-08',title:'Ovalie Agency étend son réseau européen',excerpt:'Notre agence renforce ses partenariats avec des clubs de Premiership et de United Rugby Championship.',category:'Agence',emoji:'🌍'},
+];
+
+function load(k,d){try{const s=localStorage.getItem('oa_'+k);return s?JSON.parse(s):d}catch(e){return d}}
+function loadArr(k,d){try{const s=localStorage.getItem('oa_'+k);return s?JSON.parse(s):d}catch(e){return d}}
+function save(k,v){try{localStorage.setItem('oa_'+k,JSON.stringify(v));return true;}catch(e){toast('Erreur de sauvegarde des données texte','err');return false;}}
+
+/* ── INDEXED DB (photos — stockage illimité) ── */
+const IDB_NAME='ovalie_db',IDB_VER=1,IDB_STORE='photos';
+function openDB(){return new Promise((res,rej)=>{const r=indexedDB.open(IDB_NAME,IDB_VER);r.onupgradeneeded=e=>e.target.result.createObjectStore(IDB_STORE);r.onsuccess=e=>res(e.target.result);r.onerror=e=>rej(e.target.error);})}
+function idbGet(key){return openDB().then(db=>new Promise((res,rej)=>{const r=db.transaction(IDB_STORE,'readonly').objectStore(IDB_STORE).get(key);r.onsuccess=e=>res(e.target.result||null);r.onerror=e=>rej(e.target.error);}))}
+function idbSet(key,val){return openDB().then(db=>new Promise((res,rej)=>{const r=db.transaction(IDB_STORE,'readwrite').objectStore(IDB_STORE).put(val,key);r.onsuccess=()=>res();r.onerror=e=>rej(e.target.error);}))}
+function idbDel(key){return openDB().then(db=>new Promise((res,rej)=>{const r=db.transaction(IDB_STORE,'readwrite').objectStore(IDB_STORE).delete(key);r.onsuccess=()=>res();r.onerror=e=>rej(e.target.error);}))}
+const photoCache={};
+
+let cfg=Object.assign({},DEF_CFG,load('cfg',{}));
+let players=loadArr('players',DEF_PLAYERS);
+let news=loadArr('news',DEF_NEWS);
+
+/* ──────────────────────── AUTH ──────────────────────── */
+const PWD='ovalie2024';
+function doLogin(){
+  const v=document.getElementById('loginPwd').value;
+  if(v===PWD){document.getElementById('loginPage').classList.add('gone');document.getElementById('app').classList.add('show');initApp();}
+  else{document.getElementById('loginErr').textContent='Mot de passe incorrect';document.getElementById('loginPwd').value='';}
+}
+document.getElementById('loginPwd').addEventListener('keydown',e=>{if(e.key==='Enter')doLogin()});
+function doLogout(){document.getElementById('app').classList.remove('show');document.getElementById('loginPage').classList.remove('gone');document.getElementById('loginPwd').value='';}
+
+/* ──────────────────────── NAV ──────────────────────── */
+function nav(page){
+  document.querySelectorAll('.sb-item').forEach(i=>i.classList.toggle('active',i.dataset.page===page));
+  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+page));
+  if(page==='dashboard')renderDashboard();
+  if(page==='joueurs')renderPlayers();
+  if(page==='actus')renderNews();
+  if(page==='textes')loadTexts();
+  if(page==='design')loadDesign();
+  if(page==='sections')loadSections();
+}
+document.querySelectorAll('.sb-item').forEach(i=>i.addEventListener('click',()=>nav(i.dataset.page)));
+
+/* ──────────────────────── DASHBOARD ──────────────────────── */
+function renderDashboard(){
+  document.getElementById('db-players').textContent=players.length;
+  document.getElementById('db-news').textContent=news.length;
+  document.getElementById('db-photos').textContent=players.filter(p=>photoCache['player_'+p.id]).length;
+  const secs=['secAgence','secEffectif','secExpertise','secActus','secRejoindre'];
+  document.getElementById('db-sections').textContent=secs.filter(s=>cfg[s]!==false).length;
+
+  const rp=document.getElementById('db-recent-players');
+  if(!players.length){rp.innerHTML='<div class="empty"><i class="fas fa-users"></i><p>Aucun joueur</p></div>';return;}
+  rp.innerHTML=`<table class="tbl"><tbody>${players.slice(0,5).map(p=>`<tr><td>${avatarHTML(p,28)}</td><td style="font-weight:500">${p.name}</td><td><span class="pos-badge">${p.position}</span></td></tr>`).join('')}</tbody></table>`;
+
+  const rn=document.getElementById('db-recent-news');
+  if(!news.length){rn.innerHTML='<div class="empty"><i class="fas fa-newspaper"></i><p>Aucune actualité</p></div>';return;}
+  const sorted=[...news].sort((a,b)=>new Date(b.date)-new Date(a.date));
+  rn.innerHTML=`<table class="tbl"><tbody>${sorted.slice(0,5).map(n=>`<tr><td style="font-size:1.2rem">${n.emoji||'📰'}</td><td style="font-weight:500;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${n.title}</td><td style="font-size:.78rem;color:var(--slate)">${n.category}</td></tr>`).join('')}</tbody></table>`;
+}
+
+/* ──────────────────────── PLAYERS ──────────────────────── */
+let editPlayerId=null;
+let currentPhoto='';
+let heroPhotoData='';
+let agPhotoData='';
+
+function initials(n){return n.split(' ').map(x=>x[0]).join('').substring(0,2).toUpperCase()}
+function avatarHTML(p,size=40){
+  const ph=photoCache['player_'+p.id]||'';
+  if(ph)return`<img src="${ph}" class="pl-avatar" style="width:${size}px;height:${size}px;border-radius:6px;object-fit:cover" alt="${p.name}">`;
+  return`<div class="pl-initials" style="width:${size}px;height:${size}px;font-size:${size*0.35}px">${initials(p.name)}</div>`;
+}
+
+function renderPlayers(){
+  const tbody=document.getElementById('plTable');
+  document.getElementById('pl-count-badge').textContent=`— ${players.length} joueur${players.length!==1?'s':''}`;
+  if(!players.length){tbody.innerHTML=`<tr><td colspan="6"><div class="empty"><i class="fas fa-users"></i><p>Aucun joueur. Cliquez sur Ajouter.</p></div></td></tr>`;return;}
+  tbody.innerHTML=players.map(p=>`
+    <tr>
+      <td>${avatarHTML(p)}</td>
+      <td style="font-weight:600">${p.name}</td>
+      <td><span class="pos-badge">${p.position||'—'}</span></td>
+      <td style="color:var(--sl)">${p.club||'—'}</td>
+      <td style="color:var(--sl)">${p.age?p.age+' ans':'—'}</td>
+      <td><div class="tbl-actions">
+        <button class="btn btn-ghost btn-sm btn-icon" title="Modifier" onclick="openPlayerModal(${p.id})"><i class="fas fa-edit"></i></button>
+        <button class="btn btn-danger btn-sm btn-icon" title="Supprimer" onclick="deletePlayer(${p.id})"><i class="fas fa-trash-alt"></i></button>
+      </div></td>
+    </tr>`).join('');
+}
+
+function openPlayerModal(id=null){
+  editPlayerId=id;currentPhoto='';
+  const modal=document.getElementById('playerModal');
+  document.getElementById('playerModalTtl').textContent=id?'MODIFIER JOUEUR':'NOUVEAU JOUEUR';
+  document.getElementById('playerPhotoRemoveBtn').style.display='none';
+  document.getElementById('playerPhotoPreview').innerHTML='<i class="fas fa-user"></i>';
+  if(id){
+    const p=players.find(x=>x.id===id);
+    if(!p)return;
+    document.getElementById('pl-name').value=p.name||'';
+    document.getElementById('pl-pos').value=p.position||'';
+    document.getElementById('pl-club').value=p.club||'';
+    document.getElementById('pl-age').value=p.age||'';
+    document.getElementById('pl-insta').value=p.instagram||'';
+    document.getElementById('pl-bio').value=p.bio||'';
+    const ph=photoCache['player_'+p.id]||'';if(ph){currentPhoto=ph;const prev=document.getElementById('playerPhotoPreview');prev.innerHTML=`<img src="${ph}" style="width:100%;height:100%;object-fit:cover">`;document.getElementById('playerPhotoRemoveBtn').style.display='';}
+  }else{
+    document.getElementById('pl-name').value='';
+    document.getElementById('pl-pos').value='';
+    document.getElementById('pl-club').value='';
+    document.getElementById('pl-age').value='';
+    document.getElementById('pl-insta').value='';
+    document.getElementById('pl-bio').value='';
+  }
+  modal.classList.add('open');
+}
+function closePlayerModal(){document.getElementById('playerModal').classList.remove('open');document.getElementById('playerPhotoInput').value='';}
+
+function handlePhotoUpload(input){
+  const file=input.files[0];if(!file)return;
+  const reader=new FileReader();
+  reader.onload=e=>{
+    const img=new Image();
+    img.onload=()=>{
+      const MAX=480;
+      let w=img.width,h=img.height;
+      if(w>MAX||h>MAX){if(w>h){h=Math.round(h*MAX/w);w=MAX;}else{w=Math.round(w*MAX/h);h=MAX;}}
+      const canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;
+      canvas.getContext('2d').drawImage(img,0,0,w,h);
+      currentPhoto=canvas.toDataURL('image/jpeg',0.7);
+      const prev=document.getElementById('playerPhotoPreview');
+      prev.innerHTML=`<img src="${currentPhoto}" style="width:100%;height:100%;object-fit:cover">`;
+      document.getElementById('playerPhotoRemoveBtn').style.display='';
+    };
+    img.src=e.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+function removePlayerPhoto(){currentPhoto='';document.getElementById('playerPhotoPreview').innerHTML='<i class="fas fa-user"></i>';document.getElementById('playerPhotoRemoveBtn').style.display='none';document.getElementById('playerPhotoInput').value='';}
+
+async function savePlayer(){
+  const name=document.getElementById('pl-name').value.trim();
+  const pos=document.getElementById('pl-pos').value;
+  if(!name){toast('Le nom est requis','err');return;}
+  if(!pos){toast('Le poste est requis','err');return;}
+  const id=editPlayerId||(players.length?Math.max(...players.map(p=>p.id))+1:1);
+  // Photo → IndexedDB (pas de limite de taille)
+  if(currentPhoto){
+    try{await idbSet('player_'+id,currentPhoto);photoCache['player_'+id]=currentPhoto;}
+    catch(e){toast('Impossible de sauvegarder la photo','err');}
+  }else if(editPlayerId&&!currentPhoto){
+    await idbDel('player_'+id).catch(()=>{});delete photoCache['player_'+id];
+  }
+  const pData={id,name,position:pos,club:document.getElementById('pl-club').value.trim(),age:parseInt(document.getElementById('pl-age').value)||0,instagram:document.getElementById('pl-insta').value.trim(),bio:document.getElementById('pl-bio').value.trim()};
+  if(editPlayerId){const idx=players.findIndex(p=>p.id===editPlayerId);if(idx>-1)players[idx]=pData;}
+  else{players.push(pData);}
+  if(save('players',players)){closePlayerModal();renderPlayers();renderDashboard();toast('Joueur enregistré');}
+}
+
+function deletePlayer(id){
+  confirm2(`Supprimer ce joueur ?`,()=>{
+    players=players.filter(p=>p.id!==id);save('players',players);
+    idbDel('player_'+id).catch(()=>{});delete photoCache['player_'+id];
+    renderPlayers();renderDashboard();toast('Joueur supprimé');
+  });
+}
+
+/* ──────────────────────── NEWS ──────────────────────── */
+let editNewsId=null;
+
+function renderNews(){
+  const tbody=document.getElementById('newsTable');
+  document.getElementById('news-count-badge').textContent=`— ${news.length} article${news.length!==1?'s':''}`;
+  if(!news.length){tbody.innerHTML=`<tr><td colspan="5"><div class="empty"><i class="fas fa-newspaper"></i><p>Aucune actualité. Cliquez sur Ajouter.</p></div></td></tr>`;return;}
+  const sorted=[...news].sort((a,b)=>new Date(b.date)-new Date(a.date));
+  tbody.innerHTML=sorted.map(n=>`
+    <tr>
+      <td style="font-size:1.4rem">${n.emoji||'📰'}</td>
+      <td style="font-weight:600;max-width:280px">${n.title}</td>
+      <td><span class="pos-badge">${n.category||'Actualité'}</span></td>
+      <td style="color:var(--sl);font-size:.85rem">${new Date(n.date).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'})}</td>
+      <td><div class="tbl-actions">
+        <button class="btn btn-ghost btn-sm btn-icon" onclick="openNewsModal(${n.id})"><i class="fas fa-edit"></i></button>
+        <button class="btn btn-danger btn-sm btn-icon" onclick="deleteNews(${n.id})"><i class="fas fa-trash-alt"></i></button>
+      </div></td>
+    </tr>`).join('');
+}
+
+function openNewsModal(id=null){
+  editNewsId=id;
+  document.getElementById('newsModalTtl').textContent=id?'MODIFIER ACTUALITÉ':'NOUVELLE ACTUALITÉ';
+  if(id){
+    const n=news.find(x=>x.id===id);if(!n)return;
+    document.getElementById('nw-title').value=n.title||'';
+    document.getElementById('nw-excerpt').value=n.excerpt||'';
+    document.getElementById('nw-cat').value=n.category||'Actualité';
+    document.getElementById('nw-date').value=n.date||new Date().toISOString().slice(0,10);
+    document.getElementById('nw-emoji').value=n.emoji||'';
+  }else{
+    document.getElementById('nw-title').value='';
+    document.getElementById('nw-excerpt').value='';
+    document.getElementById('nw-cat').value='Actualité';
+    document.getElementById('nw-date').value=new Date().toISOString().slice(0,10);
+    document.getElementById('nw-emoji').value='';
+  }
+  document.getElementById('newsModal').classList.add('open');
+}
+function closeNewsModal(){document.getElementById('newsModal').classList.remove('open');}
+
+function saveNews(){
+  const title=document.getElementById('nw-title').value.trim();
+  if(!title){toast('Le titre est requis','err');return;}
+  const obj={title,excerpt:document.getElementById('nw-excerpt').value.trim(),category:document.getElementById('nw-cat').value,date:document.getElementById('nw-date').value,emoji:document.getElementById('nw-emoji').value.trim()||'📰'};
+  if(editNewsId){const idx=news.findIndex(n=>n.id===editNewsId);if(idx>-1)news[idx]={...news[idx],...obj};}
+  else{const maxId=news.length?Math.max(...news.map(n=>n.id)):0;news.push({id:maxId+1,...obj});}
+  if(save('news',news)){closeNewsModal();renderNews();renderDashboard();toast('Actualité enregistrée');}else{toast('Impossible de sauvegarder','err');}
+}
+
+function deleteNews(id){
+  confirm2('Supprimer cette actualité ?',()=>{news=news.filter(n=>n.id!==id);save('news',news);renderNews();renderDashboard();toast('Actualité supprimée');});
+}
+
+/* ──────────────────────── TEXTES ──────────────────────── */
+const TXT_KEYS=['heroBadge','heroL1','heroL2','heroL3','heroL4','heroSub','heroBtn1','heroBtn2',
+  'hS1v','hS1l','hS2v','hS2l','hS3v','hS3l','hS4v','hS4l',
+  'agEy','agTtl','agT1','agT2','agYear','agV1t','agV1s','agV2t','agV2s','agV3t','agV3s',
+  'effEy','effTtl','expEy','expTtl','expSub','ex1t','ex1d','ex2t','ex2d','ex3t','ex3d','ex4t','ex4d',
+  'actEy','actTtl','rjEy','rjTtl','rjSub','rjEmail','rjPhone','rjAddr','ftText','ftTag'];
+
+function loadTexts(){
+  TXT_KEYS.forEach(k=>{const el=document.getElementById('txt-'+k);if(el)el.value=cfg[k]||'';});
+  heroPhotoData=photoCache.hero||'';
+  const hpv=document.getElementById('heroPhotoPreview');
+  if(hpv){hpv.innerHTML=heroPhotoData?`<img src="${heroPhotoData}" style="width:100%;height:100%;object-fit:cover;border-radius:4px">`:'<i class="fas fa-image"></i>';document.getElementById('heroPhotoRemoveBtn').style.display=heroPhotoData?'':'none';}
+  agPhotoData=photoCache.agence||'';
+  const apv=document.getElementById('agPhotoPreview');
+  if(apv){apv.innerHTML=agPhotoData?`<img src="${agPhotoData}" style="width:100%;height:100%;object-fit:cover;border-radius:4px">`:'<i class="fas fa-image"></i>';document.getElementById('agPhotoRemoveBtn').style.display=agPhotoData?'':'none';}
+}
+function saveTexts(){
+  TXT_KEYS.forEach(k=>{const el=document.getElementById('txt-'+k);if(el)cfg[k]=el.value;});
+  if(save('cfg',cfg))toast('Textes enregistrés');
+}
+
+/* Text tabs */
+document.getElementById('textTabs').addEventListener('click',e=>{
+  const tab=e.target.closest('.tab');if(!tab)return;
+  document.querySelectorAll('#textTabs .tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('#page-textes .tab-panel').forEach(p=>p.classList.remove('active'));
+  tab.classList.add('active');
+  document.getElementById(tab.dataset.tab).classList.add('active');
+});
+
+/* ──────────────────────── SECTION PHOTO HELPERS ──────────────────────── */
+function compressPhoto(file,maxPx,quality,cb){
+  const reader=new FileReader();
+  reader.onload=e=>{
+    const img=new Image();
+    img.onload=()=>{
+      let w=img.width,h=img.height;
+      if(w>maxPx||h>maxPx){if(w>h){h=Math.round(h*maxPx/w);w=maxPx;}else{w=Math.round(w*maxPx/h);h=maxPx;}}
+      const canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;
+      canvas.getContext('2d').drawImage(img,0,0,w,h);
+      cb(canvas.toDataURL('image/jpeg',quality));
+    };
+    img.src=e.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+function handleHeroPhoto(input){
+  const file=input.files[0];if(!file)return;
+  compressPhoto(file,1280,0.78,data=>{
+    idbSet('hero',data).then(()=>{
+      heroPhotoData=data;photoCache.hero=data;
+      document.getElementById('heroPhotoPreview').innerHTML=`<img src="${data}" style="width:100%;height:100%;object-fit:cover;border-radius:4px">`;
+      document.getElementById('heroPhotoRemoveBtn').style.display='';
+      toast('Photo hero enregistrée');
+    }).catch(()=>toast('Impossible de sauvegarder la photo','err'));
+  });
+}
+function removeHeroPhoto(){
+  heroPhotoData='';photoCache.hero='';
+  idbDel('hero').catch(()=>{});
+  document.getElementById('heroPhotoPreview').innerHTML='<i class="fas fa-image"></i>';
+  document.getElementById('heroPhotoRemoveBtn').style.display='none';
+  document.getElementById('heroPhotoInput').value='';
+  toast('Photo hero supprimée');
+}
+function handleAgPhoto(input){
+  const file=input.files[0];if(!file)return;
+  compressPhoto(file,960,0.78,data=>{
+    idbSet('agence',data).then(()=>{
+      agPhotoData=data;photoCache.agence=data;
+      document.getElementById('agPhotoPreview').innerHTML=`<img src="${data}" style="width:100%;height:100%;object-fit:cover;border-radius:4px">`;
+      document.getElementById('agPhotoRemoveBtn').style.display='';
+      toast('Photo agence enregistrée');
+    }).catch(()=>toast('Impossible de sauvegarder la photo','err'));
+  });
+}
+function removeAgPhoto(){
+  agPhotoData='';photoCache.agence='';
+  idbDel('agence').catch(()=>{});
+  document.getElementById('agPhotoPreview').innerHTML='<i class="fas fa-image"></i>';
+  document.getElementById('agPhotoRemoveBtn').style.display='none';
+  document.getElementById('agPhotoInput').value='';
+  toast('Photo agence supprimée');
+}
+
+/* ──────────────────────── DESIGN ──────────────────────── */
+const DISPLAY_FONTS=[
+  {name:'Bebas Neue',preview:'RUGBY'},
+  {name:'Anton',preview:'RUGBY'},
+  {name:'Oswald',preview:'RUGBY'},
+  {name:'Barlow Condensed',preview:'RUGBY'},
+  {name:'Black Han Sans',preview:'RUGBY'},
+  {name:'Teko',preview:'RUGBY'},
+];
+const BODY_FONTS=[
+  {name:'Inter',preview:'Le meilleur'},
+  {name:'Lato',preview:'Le meilleur'},
+  {name:'Open Sans',preview:'Le meilleur'},
+  {name:'Roboto',preview:'Le meilleur'},
+  {name:'Nunito',preview:'Le meilleur'},
+  {name:'Raleway',preview:'Le meilleur'},
+];
+
+function loadDesign(){
+  const dg=document.getElementById('fontDisplayGrid');
+  const bg=document.getElementById('fontBodyGrid');
+  dg.innerHTML=DISPLAY_FONTS.map(f=>`
+    <div class="font-option${cfg.fontDisplay===f.name?' selected':''}" onclick="selectFont('display','${f.name}',this)">
+      <div>
+        <div class="font-option-name">${f.name}</div>
+        <div class="font-option-preview" style="font-family:'${f.name}',sans-serif">${f.preview}</div>
+      </div>
+      ${cfg.fontDisplay===f.name?'<i class="fas fa-check-circle" style="color:var(--blue3)"></i>':''}
+    </div>`).join('');
+  bg.innerHTML=BODY_FONTS.map(f=>`
+    <div class="font-option${cfg.fontBody===f.name?' selected':''}" onclick="selectFont('body','${f.name}',this)">
+      <div>
+        <div class="font-option-name">${f.name}</div>
+        <div class="font-option-preview" style="font-family:'${f.name}',sans-serif">${f.preview}</div>
+      </div>
+      ${cfg.fontBody===f.name?'<i class="fas fa-check-circle" style="color:var(--blue3)"></i>':''}
+    </div>`).join('');
+
+  setSlider('fsHero',cfg.fsHero||8);
+  setSlider('fsSec',cfg.fsSec||4.5);
+  setSlider('fsBody',cfg.fsBody||1.05);
+}
+
+function setSlider(id,val){
+  const sl=document.getElementById('sl-'+id);const sv=document.getElementById('sv-'+id);
+  if(sl){sl.value=val;sv.textContent=val+'rem';}
+  sl&&sl.addEventListener('input',()=>{sv.textContent=sl.value+'rem';});
+}
+['fsHero','fsSec','fsBody'].forEach(id=>{
+  const sl=document.getElementById('sl-'+id);const sv=document.getElementById('sv-'+id);
+  if(sl)sl.addEventListener('input',()=>{sv.textContent=parseFloat(sl.value).toFixed(2)+'rem';});
+});
+
+function selectFont(type,name,el){
+  const grid=el.closest('[id^="font"]');
+  grid.querySelectorAll('.font-option').forEach(o=>{o.classList.remove('selected');const ico=o.querySelector('i');if(ico)ico.remove();});
+  el.classList.add('selected');
+  el.insertAdjacentHTML('beforeend','<i class="fas fa-check-circle" style="color:var(--blue3)"></i>');
+  if(type==='display')cfg.fontDisplay=name;else cfg.fontBody=name;
+}
+
+function saveDesign(){
+  cfg.fsHero=parseFloat(document.getElementById('sl-fsHero').value)||8;
+  cfg.fsSec=parseFloat(document.getElementById('sl-fsSec').value)||4.5;
+  cfg.fsBody=parseFloat(document.getElementById('sl-fsBody').value)||1.05;
+  if(save('cfg',cfg))toast('Design enregistré');
+}
+
+/* ──────────────────────── SECTIONS ──────────────────────── */
+function loadSections(){
+  ['Agence','Effectif','Expertise','Actus','Rejoindre'].forEach(s=>{
+    const el=document.getElementById('sec-'+s);
+    if(el)el.checked=cfg['sec'+s]!==false;
+  });
+}
+function saveSections(){
+  ['Agence','Effectif','Expertise','Actus','Rejoindre'].forEach(s=>{
+    const el=document.getElementById('sec-'+s);
+    if(el)cfg['sec'+s]=el.checked;
+  });
+  if(save('cfg',cfg))toast('Sections mises à jour');
+}
+
+/* ──────────────────────── CONFIRM ──────────────────────── */
+let confirmCb=null;
+function confirm2(msg,cb){
+  document.getElementById('confirmMsg').textContent=msg;
+  confirmCb=cb;
+  document.getElementById('confirmOverlay').classList.add('open');
+}
+function closeConfirm(){document.getElementById('confirmOverlay').classList.remove('open');confirmCb=null;}
+document.getElementById('confirmOk').addEventListener('click',()=>{if(confirmCb)confirmCb();closeConfirm();});
+document.getElementById('confirmOverlay').addEventListener('click',e=>{if(e.target===document.getElementById('confirmOverlay'))closeConfirm();});
+
+/* ──────────────────────── MODALS CLOSE ──────────────────────── */
+document.getElementById('playerModal').addEventListener('click',e=>{if(e.target===document.getElementById('playerModal'))closePlayerModal();});
+document.getElementById('newsModal').addEventListener('click',e=>{if(e.target===document.getElementById('newsModal'))closeNewsModal();});
+
+/* ──────────────────────── TOAST ──────────────────────── */
+function toast(msg,type='ok'){
+  const el=document.createElement('div');
+  el.className=`toast-msg toast-${type}`;
+  el.innerHTML=`<i class="fas fa-${type==='ok'?'check-circle':'exclamation-circle'}"></i> ${msg}`;
+  document.getElementById('toast').appendChild(el);
+  requestAnimationFrame(()=>el.classList.add('show'));
+  setTimeout(()=>{el.classList.remove('show');setTimeout(()=>el.remove(),400)},2800);
+}
+
+/* ──────────────────────── EXPORT ──────────────────────── */
+async function exportSite(){
+  const btn=document.getElementById('exportBtn');
+  btn.innerHTML='<i class="fas fa-spinner fa-spin"></i> Génération...';btn.style.pointerEvents='none';
+  try{
+    const data={
+      version:Date.now(),
+      cfg:{...cfg},
+      photos:{hero:photoCache.hero||'',agence:photoCache.agence||''},
+      players:players.map(p=>({...p,photo:photoCache['player_'+p.id]||''})),
+      news:[...news]
+    };
+    const js='window.OA_DATA='+JSON.stringify(data)+';';
+    const blob=new Blob([js],{type:'application/javascript;charset=utf-8'});
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement('a');a.href=url;a.download='data.js';
+    document.body.appendChild(a);a.click();document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    toast('data.js exporté — uploadez-le sur votre hébergeur à côté de index.html');
+  }catch(e){
+    toast('Erreur export : '+e.message,'err');
+  }finally{
+    btn.innerHTML='<i class="fas fa-download"></i> Exporter le site';btn.style.pointerEvents='';
+  }
+}
+
+/* ──────────────────────── INIT PHOTOS ──────────────────────── */
+async function initPhotos(){
+  // Migration one-time : anciens localStorage → IDB
+  for(const[ls,ik]of[['oa_hero_photo','hero'],['oa_ag_photo','agence']]){
+    const old=localStorage.getItem(ls);
+    if(old){try{await idbSet(ik,old);localStorage.removeItem(ls);}catch(e){}}
+  }
+  // Migration : photos dans objets joueurs → IDB
+  let migrated=false;
+  for(const p of players){
+    if(p.photo){try{await idbSet('player_'+p.id,p.photo);}catch(e){}p.photo='';migrated=true;}
+  }
+  if(migrated){try{localStorage.setItem('oa_players',JSON.stringify(players));}catch(e){}}
+  // Chargement dans le cache
+  await Promise.all(players.map(async p=>{
+    const ph=await idbGet('player_'+p.id).catch(()=>null);
+    if(ph)photoCache['player_'+p.id]=ph;
+  }));
+  photoCache.hero=await idbGet('hero').catch(()=>null)||'';
+  photoCache.agence=await idbGet('agence').catch(()=>null)||'';
+}
+
+/* ──────────────────────── INIT ──────────────────────── */
+async function initApp(){
+  await initPhotos();
+  renderDashboard();
+}
+</script>
+</body>
+</html>

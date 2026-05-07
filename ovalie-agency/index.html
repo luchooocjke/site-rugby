@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ovalie Agency</title>
+<link id="gfonts-base" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;600;700;800;900&family=Inter:wght@300;400;500;600;700;800&display=swap">
+<link id="gfonts-extra" rel="stylesheet" href="">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style id="static-styles">
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#05080f;--bg2:#0a0f1e;--bg3:#0f1628;--bg4:#141e35;
+  --blue:#1347f5;--blue2:#2d5cff;--blue3:#5a80ff;
+  --bdim:rgba(19,71,245,.12);--bglow:rgba(19,71,245,.35);
+  --sky:#9ab8ff;--white:#fff;--off:#f0f4ff;
+  --slate:#7a8baa;--slatl:#b0bdda;
+  --bw:rgba(255,255,255,.06);--bd:rgba(19,71,245,.2);
+  --glass:rgba(255,255,255,.04);
+  --tr:all .3s cubic-bezier(.4,0,.2,1);
+  --shadow:0 24px 80px rgba(0,0,0,.7);
+  --fd:'Bebas Neue',sans-serif;
+  --fc:'Barlow Condensed',sans-serif;
+  --fb:'Inter',sans-serif;
+  --fs-hero:8rem;--fs-sec:4.5rem;--fs-body:1.05rem;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--fb);background:var(--bg);color:var(--white);overflow-x:hidden;line-height:1.6;cursor:none;font-size:var(--fs-body)}
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--blue);border-radius:2px}
+::selection{background:var(--blue);color:#fff}
+img{max-width:100%;display:block}a{text-decoration:none;color:inherit}
+.container{max-width:1300px;margin:0 auto;padding:0 2.5rem}
+.sp{padding:120px 0}
+
+/* Typography */
+.ey{display:inline-flex;align-items:center;gap:10px;font-family:var(--fc);font-size:.78rem;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--blue3);margin-bottom:20px}
+.ey::before{content:'';width:22px;height:1.5px;background:var(--blue3)}
+.ttl{font-family:var(--fd);font-size:var(--fs-sec);line-height:.95;letter-spacing:2px;margin-bottom:18px}
+.ttl .acc{color:var(--blue3)}
+.sub{font-size:1rem;color:var(--slatl);line-height:1.9;max-width:580px}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 32px;border-radius:3px;font-family:var(--fc);font-size:.95rem;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;cursor:none;transition:var(--tr);border:none;position:relative;overflow:hidden}
+.btn-blue{background:var(--blue);color:#fff}.btn-blue:hover{background:var(--blue2);transform:translateY(-2px);box-shadow:0 12px 40px var(--bglow)}
+.btn-ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.25)}.btn-ghost:hover{border-color:var(--blue3);color:var(--blue3);transform:translateY(-2px)}
+.btn-wh{background:#fff;color:#05080f;font-weight:800}.btn-wh:hover{background:var(--off);transform:translateY(-2px)}
+
+/* Cursor */
+#cur{width:8px;height:8px;background:var(--blue);border-radius:50%;position:fixed;pointer-events:none;z-index:9999;mix-blend-mode:exclusion;transition:transform .1s ease}
+#cur-ring{width:36px;height:36px;border:1px solid rgba(90,128,255,.5);border-radius:50%;position:fixed;pointer-events:none;z-index:9998;transition:all .25s ease}
+
+/* Loader */
+#loader{position:fixed;inset:0;background:var(--bg);z-index:99999;display:flex;align-items:center;justify-content:center;transition:opacity .7s ease,visibility .7s ease}
+#loader.gone{opacity:0;visibility:hidden}
+.ld-logo{font-family:var(--fd);font-size:2.4rem;letter-spacing:8px;background:linear-gradient(135deg,#fff 30%,var(--blue3));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.ld-bar{width:200px;height:2px;background:var(--bg3);margin:20px auto 0;border-radius:2px;overflow:hidden}
+.ld-fill{height:100%;background:linear-gradient(90deg,var(--blue),var(--blue3));animation:ld 1.7s ease forwards}
+@keyframes ld{from{width:0}to{width:100%}}
+
+/* Navbar */
+.nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:24px 0;transition:var(--tr)}
+.nav.sticky{padding:14px 0;background:rgba(5,8,15,.93);backdrop-filter:blur(24px);border-bottom:1px solid var(--bw)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{display:flex;align-items:center;gap:12px}
+.logo-mark{width:42px;height:42px;border:1.5px solid var(--blue);border-radius:4px;display:flex;align-items:center;justify-content:center;font-family:var(--fd);font-size:1.1rem;color:var(--blue3);background:var(--bdim);transition:var(--tr)}
+.logo:hover .logo-mark{background:var(--blue);color:#fff;border-color:var(--blue)}
+.logo-info{display:flex;flex-direction:column}
+.logo-name{font-family:var(--fd);font-size:1.3rem;letter-spacing:3px;line-height:1}
+.logo-tag{font-family:var(--fc);font-size:.6rem;font-weight:600;letter-spacing:3px;color:var(--blue3);text-transform:uppercase}
+.nav-links{display:flex;align-items:center;gap:36px;list-style:none}
+.nav-links a{font-family:var(--fc);font-size:.88rem;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--slatl);transition:var(--tr);position:relative;padding-bottom:4px}
+.nav-links a::after{content:'';position:absolute;bottom:0;left:0;width:0;height:1.5px;background:var(--blue);transition:width .3s ease}
+.nav-links a:hover,.nav-links a.active{color:#fff}.nav-links a:hover::after,.nav-links a.active::after{width:100%}
+.nav-right{display:flex;align-items:center;gap:12px}
+.burger{display:none;flex-direction:column;gap:5px;cursor:none;padding:8px;background:none;border:none}
+.burger span{width:22px;height:1.5px;background:#fff;transition:var(--tr);display:block}
+.burger.open span:nth-child(1){transform:rotate(45deg) translate(4.5px,4.5px)}
+.burger.open span:nth-child(2){opacity:0}
+.burger.open span:nth-child(3){transform:rotate(-45deg) translate(4.5px,-4.5px)}
+.mob{display:none;position:fixed;inset:0;background:var(--bg);z-index:999;flex-direction:column;justify-content:center;align-items:center;gap:36px}
+.mob.open{display:flex}
+.mob a{font-family:var(--fd);font-size:2.2rem;letter-spacing:5px;transition:var(--tr)}.mob a:hover{color:var(--blue3)}
+
+/* Hero */
+.hero{min-height:100vh;position:relative;display:flex;align-items:center;overflow:hidden}
+#hero-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;display:none;z-index:0}
+.hero-bg{position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse 60% 70% at 65% 40%,rgba(19,71,245,.22) 0%,transparent 65%),radial-gradient(ellipse 40% 40% at 10% 90%,rgba(19,71,245,.1) 0%,transparent 60%),linear-gradient(160deg,rgba(4,6,13,.9),rgba(7,13,28,.85) 60%,rgba(4,10,22,.9))}
+.hero-grid{position:absolute;inset:0;z-index:2;background-image:linear-gradient(rgba(19,71,245,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(19,71,245,.05) 1px,transparent 1px);background-size:60px 60px}
+.hero-deco{position:absolute;right:-2%;top:50%;transform:translateY(-52%);font-family:var(--fd);font-size:clamp(14rem,24vw,22rem);line-height:1;color:rgba(19,71,245,.05);pointer-events:none;user-select:none;animation:dfloat 8s ease-in-out infinite}
+@keyframes dfloat{0%,100%{transform:translateY(-52%)}50%{transform:translateY(-50%)}}
+.hero-stripe{position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(to bottom,transparent,var(--blue),transparent)}
+.hero-content{position:relative;z-index:2;display:grid;grid-template-columns:1fr 320px;gap:80px;align-items:center;width:100%}
+.hero-badge{display:inline-flex;align-items:center;gap:10px;background:rgba(19,71,245,.12);border:1px solid rgba(19,71,245,.35);border-radius:2px;padding:7px 18px;font-family:var(--fc);font-size:.72rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--blue3);margin-bottom:28px;animation:fadeUp .8s ease both}
+.bdot{width:5px;height:5px;background:var(--blue3);border-radius:50%;animation:bpulse 2s ease infinite}
+@keyframes bpulse{0%,100%{opacity:1}50%{opacity:.3}}
+.hero-title{font-family:var(--fd);font-size:var(--fs-hero);line-height:.88;letter-spacing:2px;margin-bottom:28px;animation:fadeUp .8s ease .15s both}
+.hero-title .hl{color:var(--blue3)}
+.hero-title .ho{-webkit-text-stroke:1.5px rgba(255,255,255,.4);color:transparent}
+.hero-sub{font-size:1rem;color:var(--slatl);line-height:1.85;max-width:480px;margin-bottom:38px;animation:fadeUp .8s ease .3s both}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;animation:fadeUp .8s ease .44s both}
+.hero-panel{background:rgba(19,71,245,.1);border:1px solid rgba(19,71,245,.25);border-radius:6px;padding:34px 28px;animation:fadeR .8s ease .5s both;backdrop-filter:blur(10px)}
+.hp-title{font-family:var(--fc);font-size:.7rem;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--blue3);margin-bottom:22px;padding-bottom:14px;border-bottom:1px solid rgba(19,71,245,.3)}
+.hstat{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.05)}
+.hstat:last-child{border-bottom:none}
+.hstat-v{font-family:var(--fd);font-size:2.6rem;line-height:1}
+.hstat-v .sup{font-size:1.4rem;color:var(--blue3)}
+.hstat-l{font-family:var(--fc);font-size:.7rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--slate);text-align:right}
+.hero-scroll{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;animation:fadeUp 1s ease .9s both}
+.sbar{width:1px;height:48px;background:linear-gradient(to bottom,var(--blue),transparent);animation:sb 2s ease infinite}
+@keyframes sb{0%{opacity:1;transform:scaleY(1)}100%{opacity:0;transform:scaleY(.4)}}
+.slbl{font-family:var(--fc);font-size:.62rem;font-weight:600;letter-spacing:4px;text-transform:uppercase;color:var(--slate);writing-mode:vertical-rl}
+@keyframes fadeUp{from{opacity:0;transform:translateY(36px)}to{opacity:1;transform:none}}
+@keyframes fadeR{from{opacity:0;transform:translateX(36px)}to{opacity:1;transform:none}}
+
+/* Ticker */
+.ticker{background:var(--blue);padding:12px 0;overflow:hidden}
+.tk-track{display:flex;animation:tk 26s linear infinite;white-space:nowrap}
+.tk-item{flex-shrink:0;padding:0 28px;font-family:var(--fc);font-size:.9rem;font-weight:700;letter-spacing:4px;color:rgba(255,255,255,.88);display:flex;align-items:center;gap:14px}
+.tk-item::after{content:'▸';color:rgba(255,255,255,.4);font-size:.55rem}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* L'Agence */
+.agence-grid{display:grid;grid-template-columns:1fr 1fr;gap:100px;align-items:center}
+.ag-vis{position:relative}
+.ag-bg-num{position:absolute;top:-30px;left:-20px;font-family:var(--fd);font-size:14rem;line-height:1;color:rgba(19,71,245,.05);pointer-events:none;user-select:none}
+.ag-card{position:relative;z-index:1;background:var(--bg2);border:1px solid var(--bw);border-radius:8px;overflow:hidden}
+.ag-card-top{aspect-ratio:16/10;background:linear-gradient(135deg,var(--bg3),var(--bg2));display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.ag-card-top img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.ag-card-ov{position:absolute;inset:0;background:linear-gradient(to top,var(--bg2),rgba(10,15,30,.4) 60%,transparent)}
+.ag-mono{position:absolute;bottom:18px;left:22px;z-index:2;font-family:var(--fd);font-size:5rem;line-height:1;color:rgba(255,255,255,.1);letter-spacing:4px}
+.ag-card-bot{padding:24px 28px;display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--bw)}
+.acb-v{font-family:var(--fd);font-size:2.2rem;color:var(--blue3);line-height:1}
+.acb-l{font-family:var(--fc);font-size:.65rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--slate)}
+.acb-div{width:1px;height:38px;background:var(--bw)}
+.ag-vals{display:flex;flex-direction:column;margin-top:40px;border-top:1px solid var(--bw)}
+.val-row{display:flex;align-items:center;gap:18px;padding:17px 0;border-bottom:1px solid var(--bw);transition:var(--tr)}
+.val-row:hover .val-ic{color:var(--blue3);border-color:var(--blue)}
+.val-ic{width:36px;height:36px;border:1px solid var(--bw);border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:.88rem;color:var(--slate);flex-shrink:0;transition:var(--tr)}
+.val-t{font-family:var(--fc);font-size:.98rem;font-weight:700;letter-spacing:1px}
+.val-s{font-size:.82rem;color:var(--slate)}
+
+/* Effectif */
+.effectif{background:var(--bg2)}
+.eff-hd{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:44px;flex-wrap:wrap;gap:22px}
+.eff-filters{display:flex;background:var(--bg3);border:1px solid var(--bw);border-radius:4px;overflow:hidden}
+.eff-f{padding:10px 22px;border:none;background:transparent;color:var(--slate);cursor:none;font-family:var(--fc);font-size:.82rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;transition:var(--tr);border-right:1px solid var(--bw)}
+.eff-f:last-child{border-right:none}.eff-f:hover{color:#fff}.eff-f.active{background:var(--blue);color:#fff}
+.eff-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+
+/* Player card */
+.pl-card{background:var(--bg3);border:1px solid var(--bw);border-radius:6px;overflow:hidden;transition:var(--tr);position:relative}
+.pl-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--blue);transform:scaleX(0);transition:transform .35s ease}
+.pl-card:hover{transform:translateY(-6px);border-color:rgba(90,128,255,.3);box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.pl-card:hover::after{transform:scaleX(1)}
+.pl-ph{width:100%;aspect-ratio:3/4;background:linear-gradient(160deg,var(--bg3),var(--bg4));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;position:relative;overflow:hidden}
+.pl-ph::before{content:'';position:absolute;width:180px;height:180px;border:1px solid rgba(19,71,245,.1);border-radius:50%}
+.pl-ph::after{content:'';position:absolute;width:100px;height:100px;border:1px solid rgba(19,71,245,.16);border-radius:50%}
+.pl-photo{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top center;display:block}
+.pl-init{font-family:var(--fd);font-size:4rem;line-height:1;z-index:1;letter-spacing:2px}
+.pl-pos-bg{font-family:var(--fc);font-size:.62rem;font-weight:700;letter-spacing:3px;color:var(--slate);z-index:1;text-transform:uppercase}
+.pl-ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(5,8,15,.98) 25%,transparent 70%)}
+.pl-body{position:absolute;bottom:0;left:0;right:0;padding:20px}
+.pl-pos-tag{font-family:var(--fc);font-size:.65rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--blue3);margin-bottom:4px}
+.pl-name{font-family:var(--fd);font-size:1.35rem;letter-spacing:2px;margin-bottom:3px}
+.pl-club{font-size:.78rem;color:var(--slate);display:flex;align-items:center;gap:5px}
+.pl-insta{position:absolute;top:12px;right:12px;width:32px;height:32px;background:rgba(0,0,0,.65);backdrop-filter:blur(8px);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.78rem;color:#fff;opacity:0;transition:var(--tr);z-index:2}
+.pl-card:hover .pl-insta{opacity:1}.pl-insta:hover{background:var(--blue)}
+
+/* Expertise */
+.expertise{background:var(--bg)}
+.exp-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--bw);border:1px solid var(--bw);border-radius:8px;overflow:hidden;margin-top:68px}
+.exp-card{background:var(--bg2);padding:50px 46px;transition:var(--tr);position:relative;overflow:hidden}
+.exp-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(19,71,245,.08),transparent);opacity:0;transition:opacity .4s ease}
+.exp-card:hover::before{opacity:1}.exp-card:hover{background:var(--bg3)}
+.exp-num{font-family:var(--fd);font-size:5.5rem;line-height:1;color:rgba(19,71,245,.1);margin-bottom:14px;transition:var(--tr)}
+.exp-card:hover .exp-num{color:rgba(90,128,255,.22)}
+.exp-ic{width:50px;height:50px;background:var(--bdim);border:1px solid rgba(19,71,245,.3);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;color:var(--blue3);margin-bottom:18px;transition:var(--tr)}
+.exp-card:hover .exp-ic{background:var(--blue);border-color:var(--blue);color:#fff}
+.exp-t{font-family:var(--fd);font-size:1.55rem;letter-spacing:2px;margin-bottom:10px;transition:var(--tr)}
+.exp-card:hover .exp-t{color:var(--blue3)}
+.exp-d{font-size:.9rem;color:var(--slate);line-height:1.8}
+.exp-arr{position:absolute;bottom:26px;right:26px;width:36px;height:36px;border:1px solid var(--bw);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--slate);font-size:.78rem;transition:var(--tr)}
+.exp-card:hover .exp-arr{border-color:var(--blue);color:var(--blue);background:var(--bdim)}
+
+/* Actualités */
+.actus{background:var(--bg2)}
+.act-hd{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:44px;flex-wrap:wrap;gap:16px}
+.act-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.act-card{background:var(--bg3);border:1px solid var(--bw);border-radius:6px;overflow:hidden;transition:var(--tr)}
+.act-card:hover{transform:translateY(-5px);border-color:rgba(90,128,255,.25);box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.act-thumb{width:100%;height:200px;display:flex;align-items:center;justify-content:center;font-size:3rem;background:var(--bg4);position:relative}
+.act-thumb-bar{position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--blue)}
+.act-body{padding:26px}
+.act-meta{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.act-cat{font-family:var(--fc);font-size:.66rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--blue3);background:rgba(19,71,245,.12);border:1px solid rgba(19,71,245,.25);padding:4px 12px;border-radius:2px}
+.act-date{font-size:.78rem;color:var(--slate)}
+.act-t{font-family:var(--fc);font-size:1.18rem;font-weight:700;line-height:1.35;margin-bottom:10px;transition:var(--tr)}
+.act-card:hover .act-t{color:var(--blue3)}
+.act-ex{font-size:.86rem;color:var(--slate);line-height:1.75;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.act-lnk{display:inline-flex;align-items:center;gap:8px;margin-top:16px;font-family:var(--fc);font-size:.8rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--blue3);transition:var(--tr)}
+.act-lnk:hover{gap:14px;color:#fff}
+
+/* Rejoindre */
+.rejoindre{background:var(--bg)}
+.rj-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:80px;align-items:start}
+.rj-detail{display:flex;align-items:flex-start;gap:16px;margin-bottom:26px}
+.rj-ic{width:44px;height:44px;background:var(--bdim);border:1px solid rgba(19,71,245,.3);border-radius:4px;display:flex;align-items:center;justify-content:center;color:var(--blue3);font-size:1rem;flex-shrink:0}
+.rj-dt h4{font-family:var(--fc);font-size:.68rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--blue3);margin-bottom:4px}
+.rj-dt p{font-size:.92rem;color:var(--slatl)}
+.rj-soc{display:flex;gap:10px;margin-top:32px}
+.rj-sb{width:40px;height:40px;background:var(--glass);border:1px solid var(--bw);border-radius:4px;display:flex;align-items:center;justify-content:center;color:var(--slate);font-size:.9rem;transition:var(--tr)}
+.rj-sb:hover{background:var(--blue);border-color:var(--blue);color:#fff}
+.rj-form{background:var(--bg2);border:1px solid var(--bw);border-radius:8px;padding:46px;position:relative;overflow:hidden}
+.rj-form::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--blue),var(--blue3))}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.fg{margin-bottom:16px}
+.fg label{display:block;font-family:var(--fc);font-size:.68rem;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--slate);margin-bottom:7px}
+.fg input,.fg textarea,.fg select{width:100%;background:var(--bg3);border:1px solid var(--bw);border-radius:4px;padding:13px 16px;color:#fff;font-family:var(--fb);font-size:.92rem;outline:none;transition:var(--tr);appearance:none}
+.fg input::placeholder,.fg textarea::placeholder{color:var(--slate)}
+.fg input:focus,.fg textarea:focus,.fg select:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(19,71,245,.15)}
+.fg textarea{height:120px;resize:vertical}
+.fg select option{background:var(--bg3)}
+.f-ok{display:none;text-align:center;padding:36px}
+.f-ok i{font-size:2.5rem;color:var(--blue3);display:block;margin-bottom:12px}
+.f-ok p{font-family:var(--fc);font-size:1.1rem;font-weight:700;letter-spacing:1px;color:var(--blue3)}
+
+/* Footer */
+footer{background:var(--bg2);border-top:1px solid var(--bw);padding:76px 0 36px}
+.ft-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:56px;margin-bottom:48px}
+.ft-brand p{font-size:.87rem;color:var(--slate);line-height:1.85;margin:16px 0 24px}
+.ft-ttl{font-family:var(--fc);font-size:.66rem;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--blue3);margin-bottom:16px}
+.ft-links{list-style:none;display:flex;flex-direction:column;gap:11px}
+.ft-links a{font-size:.87rem;color:var(--slate);transition:var(--tr)}.ft-links a:hover{color:#fff;padding-left:5px}
+.ft-bot{border-top:1px solid var(--bw);padding-top:26px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.ft-bot p{font-size:.82rem;color:var(--slate)}
+
+/* Reveal */
+.rv{opacity:0;transform:translateY(34px);transition:opacity .7s ease,transform .7s ease}
+.rv-l{opacity:0;transform:translateX(-34px);transition:opacity .75s ease,transform .75s ease}
+.rv-r{opacity:0;transform:translateX(34px);transition:opacity .75s ease,transform .75s ease}
+.rv.vis,.rv-l.vis,.rv-r.vis{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.28s}.d4{transition-delay:.36s}
+
+/* Notif */
+#notif{position:fixed;bottom:24px;right:24px;padding:13px 22px;border-radius:4px;font-family:var(--fc);font-size:.9rem;font-weight:700;letter-spacing:1px;z-index:9999;transform:translateY(70px);opacity:0;transition:var(--tr)}
+#notif.show{transform:translateY(0);opacity:1}
+
+/* Responsive */
+@media(max-width:1100px){.hero-content{grid-template-columns:1fr;gap:50px}.hero-deco{display:none}.hero-panel{max-width:480px}.exp-grid{grid-template-columns:1fr}}
+@media(max-width:1024px){.agence-grid{grid-template-columns:1fr;gap:48px}.eff-grid{grid-template-columns:repeat(3,1fr)}.ft-grid{grid-template-columns:1fr 1fr;gap:36px}}
+@media(max-width:768px){.sp{padding:80px 0}.nav-links,.nav-right{display:none}.burger{display:flex}.act-grid,.rj-grid{grid-template-columns:1fr}.eff-grid{grid-template-columns:repeat(2,1fr)}.f-row{grid-template-columns:1fr}.rj-form{padding:26px}.ft-grid{grid-template-columns:1fr;gap:28px}.ft-bot{flex-direction:column;text-align:center}.exp-grid{grid-template-columns:1fr}}
+@media(max-width:480px){.eff-grid{grid-template-columns:1fr}}
+</style>
+<style id="dyn-styles"></style>
+</head>
+<body>
+
+<div id="loader"><div><div class="ld-logo">OVALIE AGENCY</div><div class="ld-bar"><div class="ld-fill"></div></div></div></div>
+<div id="cur"></div><div id="cur-ring"></div>
+<div id="notif"></div>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="#home" class="logo">
+        <div class="logo-mark">OA</div>
+        <div class="logo-info"><span class="logo-name">OVALIE AGENCY</span><span class="logo-tag">Agence de joueurs de rugby</span></div>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#agence"    id="nl-agence">L'Agence</a></li>
+        <li><a href="#effectif"  id="nl-effectif">Effectif</a></li>
+        <li><a href="#expertise" id="nl-expertise">Expertise</a></li>
+        <li><a href="#actus"     id="nl-actus">Actualités</a></li>
+        <li><a href="#rejoindre" id="nl-rejoindre">Contact</a></li>
+      </ul>
+      <div class="nav-right">
+        <a href="https://www.instagram.com/ovalie_agency/" target="_blank" class="btn btn-ghost" style="padding:9px 18px;font-size:.78rem;"><i class="fab fa-instagram"></i> Instagram</a>
+        <a href="#rejoindre" class="btn btn-blue" style="padding:9px 20px;font-size:.78rem;" id="nav-cta">Nous rejoindre</a>
+      </div>
+      <button class="burger" id="burger"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<div class="mob" id="mob">
+  <a href="#agence"    class="mob-lnk">L'Agence</a>
+  <a href="#effectif"  class="mob-lnk">Effectif</a>
+  <a href="#expertise" class="mob-lnk">Expertise</a>
+  <a href="#actus"     class="mob-lnk">Actualités</a>
+  <a href="#rejoindre" class="mob-lnk">Contact</a>
+  <a href="https://www.instagram.com/ovalie_agency/" target="_blank" class="btn btn-blue">Instagram</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <img id="hero-photo" alt="Ovalie Agency">
+  <div class="hero-bg"></div><div class="hero-grid"></div>
+  <div class="hero-stripe"></div>
+  <div class="hero-deco">OA</div>
+  <div class="container">
+    <div class="hero-content">
+      <div>
+        <div class="hero-badge"><span class="bdot"></span><span id="h-badge">Agence certifiée — World Rugby</span></div>
+        <h1 class="hero-title">
+          <span id="h-l1">VOTRE</span><br>
+          <span class="hl" id="h-l2">CARRIÈRE,</span><br>
+          <span class="ho" id="h-l3">NOTRE</span><br>
+          <span id="h-l4">AMBITION.</span>
+        </h1>
+        <p class="hero-sub" id="h-sub">Ovalie Agency est l'agence de représentation d'élite pour les joueurs de rugby professionnels.</p>
+        <div class="hero-btns">
+          <a href="#effectif"  class="btn btn-blue"  id="h-btn1-el">Voir l'effectif</a>
+          <a href="#expertise" class="btn btn-ghost" id="h-btn2-el">Notre expertise</a>
+        </div>
+      </div>
+      <div class="hero-panel">
+        <div class="hp-title">Ovalie Agency en chiffres</div>
+        <div class="hstat"><div class="hstat-v"><span class="counter" id="hs1v" data-t="25">0</span><span class="sup">+</span></div><div class="hstat-l" id="hs1l">Joueurs<br>représentés</div></div>
+        <div class="hstat"><div class="hstat-v"><span class="counter" id="hs2v" data-t="15">0</span><span class="sup">+</span></div><div class="hstat-l" id="hs2l">Clubs<br>partenaires</div></div>
+        <div class="hstat"><div class="hstat-v"><span class="counter" id="hs3v" data-t="8">0</span><span class="sup">+</span></div><div class="hstat-l" id="hs3l">Années<br>d'expérience</div></div>
+        <div class="hstat"><div class="hstat-v"><span class="counter" id="hs4v" data-t="5">0</span></div><div class="hstat-l" id="hs4l">Pays<br>couverts</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll"><div class="sbar"></div><span class="slbl">Défiler</span></div>
+</section>
+
+<div class="ticker" aria-hidden="true"><div class="tk-track" id="tkTrack"></div></div>
+
+<!-- L'AGENCE -->
+<section class="sp" id="agence">
+  <div class="container">
+    <div class="agence-grid">
+      <div class="ag-vis rv-l">
+        <div class="ag-bg-num" id="ag-bg-year">2016</div>
+        <div class="ag-card">
+          <div class="ag-card-top">
+            <img id="ag-photo" src="https://images.unsplash.com/photo-1544298621-35a764390bfd?w=900&auto=format&fit=crop&q=80" alt="Rugby" loading="lazy">
+            <div class="ag-card-ov"></div>
+            <div class="ag-mono">OA</div>
+          </div>
+          <div class="ag-card-bot">
+            <div><div class="acb-v" id="ag-year">2016</div><div class="acb-l">Fondée en</div></div>
+            <div class="acb-div"></div>
+            <div><div class="acb-v" id="ag-pl-count">25+</div><div class="acb-l">Joueurs</div></div>
+            <div class="acb-div"></div>
+            <div><div class="acb-v">Top 14</div><div class="acb-l">Ligue phare</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="rv-r">
+        <div class="ey" id="ag-ey">Notre identité</div>
+        <h2 class="ttl" id="ag-ttl">L'AGENCE AU CŒUR DU RUGBY <span class="acc">PROFESSIONNEL</span></h2>
+        <p class="sub" style="margin-bottom:16px" id="ag-t1">Ovalie Agency est une agence de représentation spécialisée dans le rugby professionnel.</p>
+        <p style="font-size:.92rem;color:var(--slate);line-height:1.85" id="ag-t2">Notre réseau couvre les meilleures ligues mondiales.</p>
+        <div class="ag-vals">
+          <div class="val-row"><div class="val-ic"><i class="fas fa-trophy"></i></div><div><div class="val-t" id="ag-v1t">Excellence</div><div class="val-s" id="ag-v1s">Des standards d'exception</div></div></div>
+          <div class="val-row"><div class="val-ic"><i class="fas fa-shield-alt"></i></div><div><div class="val-t" id="ag-v2t">Discrétion</div><div class="val-s" id="ag-v2s">Confidentialité absolue</div></div></div>
+          <div class="val-row"><div class="val-ic"><i class="fas fa-bolt"></i></div><div><div class="val-t" id="ag-v3t">Performance</div><div class="val-s" id="ag-v3s">Des résultats concrets</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EFFECTIF -->
+<section class="sp effectif" id="effectif">
+  <div class="container">
+    <div class="eff-hd">
+      <div><div class="ey" id="eff-ey">Nos représentants</div><h2 class="ttl" id="eff-ttl">NOTRE <span class="acc">EFFECTIF</span></h2></div>
+      <div class="eff-filters" id="effFilters">
+        <button class="eff-f active" data-f="all">Tous</button>
+        <button class="eff-f" data-f="avant">Avants</button>
+        <button class="eff-f" data-f="demi">Demis</button>
+        <button class="eff-f" data-f="tq">Trois-quarts</button>
+      </div>
+    </div>
+    <div class="eff-grid" id="plGrid"></div>
+  </div>
+</section>
+
+<!-- EXPERTISE -->
+<section class="sp expertise" id="expertise">
+  <div class="container">
+    <div class="rv" style="text-align:center;max-width:680px;margin:0 auto">
+      <div class="ey" style="justify-content:center" id="exp-ey">Ce que nous faisons</div>
+      <h2 class="ttl" style="text-align:center" id="exp-ttl">NOTRE <span class="acc">EXPERTISE</span></h2>
+      <p class="sub" style="margin:0 auto;text-align:center" id="exp-sub">Un accompagnement sur mesure à chaque étape.</p>
+    </div>
+    <div class="exp-grid rv">
+      <div class="exp-card"><div class="exp-num">01</div><div class="exp-ic"><i class="fas fa-chart-line"></i></div><div class="exp-t" id="ex1t">Gestion de Carrière</div><p class="exp-d" id="ex1d">Planification stratégique et orientation vers les clubs adaptés.</p><div class="exp-arr"><i class="fas fa-arrow-right"></i></div></div>
+      <div class="exp-card"><div class="exp-num">02</div><div class="exp-ic"><i class="fas fa-file-signature"></i></div><div class="exp-t" id="ex2t">Négociation & Contrats</div><p class="exp-d" id="ex2d">Expertise juridique et financière pour protéger vos intérêts.</p><div class="exp-arr"><i class="fas fa-arrow-right"></i></div></div>
+      <div class="exp-card"><div class="exp-num">03</div><div class="exp-ic"><i class="fas fa-star"></i></div><div class="exp-t" id="ex3t">Image & Marketing</div><p class="exp-d" id="ex3d">Construction de votre image de marque et gestion des sponsors.</p><div class="exp-arr"><i class="fas fa-arrow-right"></i></div></div>
+      <div class="exp-card"><div class="exp-num">04</div><div class="exp-ic"><i class="fas fa-globe-europe"></i></div><div class="exp-t" id="ex4t">Réseau International</div><p class="exp-d" id="ex4d">Accès exclusif à notre réseau mondial de clubs partenaires.</p><div class="exp-arr"><i class="fas fa-arrow-right"></i></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ACTUALITÉS -->
+<section class="sp actus" id="actus">
+  <div class="container">
+    <div class="act-hd">
+      <div><div class="ey" id="act-ey">Restez informés</div><h2 class="ttl" id="act-ttl">ACTUALITÉS</h2></div>
+      <a href="#actus" class="btn btn-ghost" style="font-size:.78rem;padding:9px 20px;">Toutes les actus</a>
+    </div>
+    <div class="act-grid" id="actGrid"></div>
+  </div>
+</section>
+
+<!-- REJOINDRE -->
+<section class="sp rejoindre" id="rejoindre">
+  <div class="container">
+    <div class="rj-grid">
+      <div class="rv-l">
+        <div class="ey" id="rj-ey">Nous rejoindre</div>
+        <h2 class="ttl" id="rj-ttl">PRENONS <span class="acc">CONTACT</span></h2>
+        <p class="sub" style="margin-bottom:42px" id="rj-sub">Vous êtes joueur ou club ? Contactez-nous.</p>
+        <div class="rj-detail"><div class="rj-ic"><i class="fas fa-envelope"></i></div><div class="rj-dt"><h4>Email</h4><p id="rj-email">contact@ovalie-agency.fr</p></div></div>
+        <div class="rj-detail"><div class="rj-ic"><i class="fas fa-phone"></i></div><div class="rj-dt"><h4>Téléphone</h4><p id="rj-phone">+33 6 XX XX XX XX</p></div></div>
+        <div class="rj-detail"><div class="rj-ic"><i class="fas fa-map-marker-alt"></i></div><div class="rj-dt"><h4>Localisation</h4><p id="rj-addr">France</p></div></div>
+        <div class="rj-soc">
+          <a href="https://www.instagram.com/ovalie_agency/" target="_blank" class="rj-sb"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="rj-sb"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#" class="rj-sb"><i class="fab fa-x-twitter"></i></a>
+        </div>
+      </div>
+      <div class="rj-form rv-r">
+        <form id="ctForm">
+          <div class="f-row"><div class="fg"><label>Prénom *</label><input type="text" placeholder="Votre prénom" required></div><div class="fg"><label>Nom *</label><input type="text" placeholder="Votre nom" required></div></div>
+          <div class="fg"><label>Email *</label><input type="email" placeholder="votre@email.com" required></div>
+          <div class="fg"><label>Téléphone</label><input type="tel" placeholder="+33 6 XX XX XX XX"></div>
+          <div class="fg"><label>Vous êtes *</label><select required><option value="">Sélectionnez...</option><option>Un joueur</option><option>Un club</option><option>Un partenaire / sponsor</option><option>Autre</option></select></div>
+          <div class="fg"><label>Message *</label><textarea placeholder="Décrivez votre demande..." required></textarea></div>
+          <button type="submit" class="btn btn-blue" style="width:100%;justify-content:center;font-size:.88rem;"><i class="fas fa-paper-plane"></i> Envoyer</button>
+        </form>
+        <div class="f-ok" id="fOk"><i class="fas fa-check-circle"></i><p>Message envoyé ! Nous vous répondrons rapidement.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="ft-grid">
+      <div class="ft-brand">
+        <div class="logo"><div class="logo-mark">OA</div><div class="logo-info"><span class="logo-name">OVALIE AGENCY</span><span class="logo-tag">Agence de joueurs de rugby</span></div></div>
+        <p id="ft-text">L'excellence au service du rugby professionnel.</p>
+        <div class="rj-soc">
+          <a href="https://www.instagram.com/ovalie_agency/" target="_blank" class="rj-sb"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="rj-sb"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#" class="rj-sb"><i class="fab fa-x-twitter"></i></a>
+        </div>
+      </div>
+      <div><div class="ft-ttl">Navigation</div><ul class="ft-links"><li><a href="#agence">L'Agence</a></li><li><a href="#effectif">Effectif</a></li><li><a href="#expertise">Expertise</a></li><li><a href="#actus">Actualités</a></li><li><a href="#rejoindre">Contact</a></li></ul></div>
+      <div><div class="ft-ttl">Expertise</div><ul class="ft-links"><li><a href="#expertise">Gestion de carrière</a></li><li><a href="#expertise">Négociation</a></li><li><a href="#expertise">Image & Marketing</a></li><li><a href="#expertise">Réseau international</a></li></ul></div>
+      <div><div class="ft-ttl">Contact</div><ul class="ft-links"><li><a href="#rejoindre" id="ft-email">contact@ovalie-agency.fr</a></li><li><a href="#rejoindre" id="ft-addr">France</a></li><li><a href="https://www.instagram.com/ovalie_agency/" target="_blank">@ovalie_agency</a></li><li><a href="admin.html" style="color:rgba(255,255,255,.12);font-size:.75rem;">⚙ Admin</a></li></ul></div>
+    </div>
+    <div class="ft-bot"><p>© <span id="yr"></span> Ovalie Agency. Tous droits réservés.</p><p id="ft-tag">Rugby · Excellence · Ambition</p></div>
+  </div>
+</footer>
+
+<script src="data.js" onerror="window.OA_DATA=null"></script>
+<script>
+/* ── DEFAULT CONFIG ── */
+const DEF_CFG = {
+  secAgence:true,secEffectif:true,secExpertise:true,secActus:true,secRejoindre:true,
+  fontDisplay:'Bebas Neue',fontBody:'Inter',fsHero:8,fsSec:4.5,fsBody:1.05,
+  heroBadge:'Agence certifiée — World Rugby',
+  heroL1:'VOTRE',heroL2:'CARRIÈRE,',heroL3:'NOTRE',heroL4:'AMBITION.',
+  heroSub:"Ovalie Agency est l'agence de représentation d'élite pour les joueurs de rugby professionnels. Négociation, image, réseau international — nous construisons votre avenir.",
+  heroBtn1:"Voir l'effectif",heroBtn2:'Notre expertise',
+  hS1v:'25',hS1l:'Joueurs représentés',hS2v:'15',hS2l:'Clubs partenaires',hS3v:'8',hS3l:"Années d'expérience",hS4v:'5',hS4l:'Pays couverts',
+  agEy:'Notre identité',agTtl:"L'AGENCE AU CŒUR DU RUGBY PROFESSIONNEL",
+  agT1:"Ovalie Agency est une agence de représentation spécialisée dans le rugby professionnel. Nous accompagnons les joueurs dans chaque étape de leur carrière, de la négociation contractuelle à la construction de leur image de marque.",
+  agT2:"Notre réseau couvre les meilleures ligues mondiales — Top 14, Pro D2, United Rugby Championship, Premiership — et notre expertise garantit à chaque joueur les meilleures conditions pour s'épanouir.",
+  agYear:'2016',agV1t:'Excellence',agV1s:"Des standards d'exception pour chaque joueur",agV2t:'Discrétion',agV2s:'Confidentialité et confiance absolues',agV3t:'Performance',agV3s:'Des résultats concrets, des carrières réussies',
+  effEy:'Nos représentants',effTtl:'NOTRE EFFECTIF',
+  expEy:'Ce que nous faisons',expTtl:'NOTRE EXPERTISE',expSub:"Un accompagnement sur mesure à chaque étape de la carrière de nos joueurs.",
+  ex1t:'Gestion de Carrière',ex1d:"Planification stratégique, orientation vers les clubs adaptés à votre profil et anticipation des étapes clés de votre parcours professionnel.",
+  ex2t:'Négociation & Contrats',ex2d:"Expertise juridique et financière pour obtenir les meilleures conditions contractuelles, protéger vos droits et maximiser votre valeur.",
+  ex3t:'Image & Marketing',ex3d:"Construction de votre image de marque, gestion des partenariats sponsors, activations digitales et développement de votre audience.",
+  ex4t:'Réseau International',ex4d:"Accès exclusif à notre réseau mondial de clubs et partenaires — Top 14, URC, Premiership, Super Rugby — pour des opportunités d'exception.",
+  actEy:'Restez informés',actTtl:'ACTUALITÉS',
+  rjEy:'Nous rejoindre',rjTtl:'PRENONS CONTACT',rjSub:"Vous êtes joueur et souhaitez être représenté ? Vous êtes un club à la recherche de talents ? Contactez-nous.",
+  rjEmail:'contact@ovalie-agency.fr',rjPhone:'+33 6 XX XX XX XX',rjAddr:'France',
+  ftText:"L'excellence au service du rugby. Nous représentons et accompagnons les joueurs de rugby professionnels français et internationaux.",
+  ftTag:'Rugby · Excellence · Ambition',
+};
+
+const DEF_PLAYERS=[
+  {id:1,name:"Lucas Martini",position:"Pilier",club:"Stade Toulousain",age:26,instagram:"",bio:"Pilier droit international.",photo:""},
+  {id:2,name:"Thomas Ravier",position:"Talonneur",club:"ASM Clermont",age:24,instagram:"",bio:"Talonneur dynamique.",photo:""},
+  {id:3,name:"Maxime Aubert",position:"Troisième ligne",club:"Racing 92",age:27,instagram:"",bio:"Troisième ligne aile.",photo:""},
+  {id:4,name:"Julien Costa",position:"Demi de mêlée",club:"Montpellier HRC",age:23,instagram:"",bio:"Demi de mêlée créatif.",photo:""},
+  {id:5,name:"Baptiste Moreau",position:"Centre",club:"Stade Aurillacois",age:25,instagram:"",bio:"Centre polyvalent.",photo:""},
+  {id:6,name:"Romain Perez",position:"Ailier",club:"Union Bordeaux-Bègles",age:22,instagram:"",bio:"Ailier explosif.",photo:""},
+  {id:7,name:"Nicolas Blanc",position:"Pilier",club:"LOU Rugby",age:28,instagram:"",bio:"Pilier gauche expérimenté.",photo:""},
+  {id:8,name:"Clément Vidal",position:"Centre",club:"Biarritz Olympique",age:24,instagram:"",bio:"Centre percutant.",photo:""},
+];
+const DEF_NEWS=[
+  {id:1,date:"2025-04-20",title:"Lucas Martini signe au Stade Toulousain",excerpt:"Après une saison remarquable, notre joueur Lucas Martini rejoint le champion en titre du Top 14. Un transfert majeur négocié par Ovalie Agency.",category:"Transfert",emoji:"🏆"},
+  {id:2,date:"2025-03-15",title:"Julien Costa, révélation de la saison",excerpt:"Le jeune demi de mêlée représenté par notre agence s'impose comme l'une des révélations, attirant l'attention des plus grands clubs.",category:"Actualité",emoji:"⭐"},
+  {id:3,date:"2025-02-08",title:"Ovalie Agency étend son réseau européen",excerpt:"Notre agence renforce ses partenariats avec des clubs de Premiership et de United Rugby Championship, ouvrant de nouvelles opportunités.",category:"Agence",emoji:"🌍"},
+];
+
+function load(k,d){try{const s=localStorage.getItem('oa_'+k);return s?JSON.parse(s):d}catch(e){return d}}
+(function(){
+  const D=window.OA_DATA;
+  const strip=arr=>arr.map(p=>{const{photo,...r}=p;return r;});
+  if(D&&D.version){
+    // data.js trouvé — mise à jour si version plus récente
+    const sv=parseInt(localStorage.getItem('oa_v')||'0');
+    if(sv<D.version){
+      try{localStorage.setItem('oa_cfg',    JSON.stringify(D.cfg));}catch(e){}
+      try{localStorage.setItem('oa_players',JSON.stringify(strip(D.players||[])));}catch(e){}
+      try{localStorage.setItem('oa_news',   JSON.stringify(D.news||[]));}catch(e){}
+      try{localStorage.setItem('oa_v',      String(D.version));}catch(e){}
+    }
+  }else{
+    // Pas de data.js — initialisation avec les valeurs par défaut
+    try{if(!localStorage.getItem('oa_cfg'))    localStorage.setItem('oa_cfg',    JSON.stringify(DEF_CFG));}catch(e){}
+    try{if(!localStorage.getItem('oa_players'))localStorage.setItem('oa_players',JSON.stringify(strip(DEF_PLAYERS)));}catch(e){}
+    try{if(!localStorage.getItem('oa_news'))   localStorage.setItem('oa_news',   JSON.stringify(DEF_NEWS));}catch(e){}
+  }
+}());
+
+const cfg     = Object.assign({}, DEF_CFG, load('cfg',{}));
+const players = load('players', []);
+const news    = load('news',    DEF_NEWS);
+
+/* ── APPLY CONFIG ── */
+function st(id,val){const e=document.getElementById(id);if(e)e.textContent=val||''}
+
+function applyConfig(){
+  const c=cfg;
+  // Sections
+  ['agence','effectif','expertise','actus','rejoindre'].forEach(s=>{
+    const el=document.getElementById(s);if(el)el.style.display=c['sec'+s.charAt(0).toUpperCase()+s.slice(1)]===false?'none':'';
+    const nl=document.getElementById('nl-'+s);if(nl)nl.parentElement.style.display=c['sec'+s.charAt(0).toUpperCase()+s.slice(1)]===false?'none':'';
+  });
+  // Design
+  const dynS=document.getElementById('dyn-styles');
+  dynS.textContent=`:root{--fs-hero:clamp(3.5rem,${Math.min(c.fsHero,10)}vw,${c.fsHero}rem);--fs-sec:clamp(2.4rem,4.5vw,${c.fsSec}rem);--fs-body:${c.fsBody}rem;--fd:'${c.fontDisplay}',sans-serif;--fb:'${c.fontBody}',sans-serif;}`;
+  // Load extra fonts if needed
+  const base=['Bebas Neue','Barlow Condensed','Inter'];
+  const extras=[c.fontDisplay,c.fontBody].filter(f=>!base.includes(f));
+  if(extras.length){
+    const url='https://fonts.googleapis.com/css2?'+extras.map(f=>`family=${f.replace(/ /g,'+')}:wght@400;600;700;800;900`).join('&')+'&display=swap';
+    document.getElementById('gfonts-extra').href=url;
+  }
+  // Hero
+  st('h-badge',c.heroBadge);st('h-l1',c.heroL1);st('h-l2',c.heroL2);st('h-l3',c.heroL3);st('h-l4',c.heroL4);
+  st('h-sub',c.heroSub);
+  const b1=document.getElementById('h-btn1-el');const b2=document.getElementById('h-btn2-el');
+  if(b1)b1.textContent=c.heroBtn1;if(b2)b2.textContent=c.heroBtn2;
+  document.querySelectorAll('.counter').forEach((el,i)=>{
+    const vals=[c.hS1v,c.hS2v,c.hS3v,c.hS4v];if(vals[i])el.dataset.t=vals[i];
+  });
+  st('hs1l',c.hS1l);st('hs2l',c.hS2l);st('hs3l',c.hS3l);st('hs4l',c.hS4l);
+  // Agence
+  st('ag-ey',c.agEy);st('ag-ttl',c.agTtl);st('ag-t1',c.agT1);st('ag-t2',c.agT2);
+  st('ag-year',c.agYear);st('ag-bg-year',c.agYear);
+  st('ag-pl-count',players.length+'+');
+  st('ag-v1t',c.agV1t);st('ag-v1s',c.agV1s);st('ag-v2t',c.agV2t);st('ag-v2s',c.agV2s);st('ag-v3t',c.agV3t);st('ag-v3s',c.agV3s);
+  // Effectif
+  st('eff-ey',c.effEy);st('eff-ttl',c.effTtl);
+  // Expertise
+  st('exp-ey',c.expEy);st('exp-ttl',c.expTtl);st('exp-sub',c.expSub);
+  st('ex1t',c.ex1t);st('ex1d',c.ex1d);st('ex2t',c.ex2t);st('ex2d',c.ex2d);
+  st('ex3t',c.ex3t);st('ex3d',c.ex3d);st('ex4t',c.ex4t);st('ex4d',c.ex4d);
+  // Actus
+  st('act-ey',c.actEy);st('act-ttl',c.actTtl);
+  // Rejoindre
+  st('rj-ey',c.rjEy);st('rj-ttl',c.rjTtl);st('rj-sub',c.rjSub);
+  st('rj-email',c.rjEmail);st('rj-phone',c.rjPhone);st('rj-addr',c.rjAddr);
+  // Footer
+  st('ft-text',c.ftText);st('ft-tag',c.ftTag);st('ft-email',c.rjEmail);st('ft-addr',c.rjAddr);
+  st('yr',new Date().getFullYear());
+  // Photos chargées de façon async via loadPhotosAsync()
+}
+
+/* ── INDEXED DB (stockage illimité pour les photos) ── */
+const IDB_NAME='ovalie_db',IDB_VER=1,IDB_STORE='photos';
+function openDB(){return new Promise((res,rej)=>{const r=indexedDB.open(IDB_NAME,IDB_VER);r.onupgradeneeded=e=>e.target.result.createObjectStore(IDB_STORE);r.onsuccess=e=>res(e.target.result);r.onerror=e=>rej(e.target.error);})}
+function idbGet(key){return openDB().then(db=>new Promise((res,rej)=>{const r=db.transaction(IDB_STORE,'readonly').objectStore(IDB_STORE).get(key);r.onsuccess=e=>res(e.target.result||null);r.onerror=e=>rej(e.target.error);}))}
+function idbSet(key,val){return openDB().then(db=>new Promise((res,rej)=>{const r=db.transaction(IDB_STORE,'readwrite').objectStore(IDB_STORE).put(val,key);r.onsuccess=()=>res();r.onerror=e=>rej(e.target.error);}))}
+const photoCache={};
+
+/* ── TICKER ── */
+const TK=['Top 14','Pro D2','United Rugby Championship','Premiership','Super Rugby','Gestion de carrière','Négociation','Image & Marketing','Réseau International','Ovalie Agency'];
+const tkTrack=document.getElementById('tkTrack');
+[...TK,...TK].forEach(t=>{const s=document.createElement('span');s.className='tk-item';s.textContent=t;tkTrack.appendChild(s)});
+
+/* ── PLAYERS ── */
+const AVANTS=['Pilier','Talonneur','Deuxième ligne','Troisième ligne'];
+const DEMIS=["Demi de mêlée","Demi d'ouverture"];
+const TQ=['Centre','Ailier','Arrière'];
+function posGroup(p){return AVANTS.includes(p)?'avant':DEMIS.includes(p)?'demi':TQ.includes(p)?'tq':'autre'}
+const POS_COLORS={Pilier:'#ef4444',Talonneur:'#f97316','Deuxième ligne':'#eab308','Troisième ligne':'#22c55e',"Demi de mêlée":'#3b82f6',"Demi d'ouverture":'#8b5cf6',Centre:'#06b6d4',Ailier:'#ec4899',Arrière:'#f43f5e'};
+function posColor(p){return POS_COLORS[p]||'#3b82f6'}
+function initials(n){return n.split(' ').map(x=>x[0]).join('').substring(0,2).toUpperCase()}
+
+let plFilter='all';
+function renderPlayers(filter=plFilter){
+  plFilter=filter;
+  const grid=document.getElementById('plGrid');
+  const list=filter==='all'?players:players.filter(p=>posGroup(p.position)===filter);
+  grid.innerHTML=list.map(p=>{const ph=photoCache['player_'+p.id]||p.photo||'';return`
+    <div class="pl-card rv">
+      ${ph?`<div style="position:relative"><img src="${ph}" class="pl-photo" alt="${p.name}"><div class="pl-ov"></div></div>`
+      :`<div class="pl-ph"><div class="pl-init" style="color:${posColor(p.position)}">${initials(p.name)}</div><div class="pl-pos-bg">${p.position}</div></div><div class="pl-ov"></div>`}
+      ${p.instagram?`<a href="${p.instagram}" target="_blank" class="pl-insta"><i class="fab fa-instagram"></i></a>`:''}
+      <div class="pl-body">
+        <div class="pl-pos-tag">${p.position}</div>
+        <div class="pl-name">${p.name}</div>
+        <div class="pl-club"><i class="fas fa-shield-alt" style="font-size:.62rem;color:var(--blue3)"></i> ${p.club}${p.age?` · ${p.age} ans`:''}</div>
+      </div>
+    </div>`}).join('');
+  grid.querySelectorAll('.rv').forEach(el=>obs.observe(el));
+}
+
+document.getElementById('effFilters').addEventListener('click',e=>{
+  if(!e.target.classList.contains('eff-f'))return;
+  document.querySelectorAll('.eff-f').forEach(b=>b.classList.remove('active'));
+  e.target.classList.add('active');renderPlayers(e.target.dataset.f);
+});
+
+/* ── NEWS ── */
+function fmtD(d){return new Date(d).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'})}
+function renderNews(){
+  const grid=document.getElementById('actGrid');
+  const sorted=[...news].sort((a,b)=>new Date(b.date)-new Date(a.date)).slice(0,3);
+  grid.innerHTML=sorted.map(n=>`
+    <div class="act-card rv">
+      <div class="act-thumb"><div class="act-thumb-bar"></div>${n.emoji||'📰'}</div>
+      <div class="act-body">
+        <div class="act-meta"><span class="act-cat">${n.category||'Actualité'}</span><span class="act-date">${fmtD(n.date)}</span></div>
+        <div class="act-t">${n.title}</div>
+        <p class="act-ex">${n.excerpt}</p>
+        <span class="act-lnk">Lire la suite <i class="fas fa-arrow-right"></i></span>
+      </div>
+    </div>`).join('');
+  grid.querySelectorAll('.rv').forEach(el=>obs.observe(el));
+}
+
+/* ── OBSERVER ── */
+const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis')}),{threshold:.1,rootMargin:'0px 0px -50px 0px'});
+document.querySelectorAll('.rv,.rv-l,.rv-r').forEach(el=>obs.observe(el));
+
+/* ── INIT ── */
+applyConfig();renderPlayers();renderNews();
+
+/* ── PHOTOS ASYNC (IndexedDB — pas de limite de taille) ── */
+async function loadPhotosAsync(){
+  // data.js présent → mettre à jour les photos dans IDB si nouvelle version
+  const D=window.OA_DATA;
+  if(D&&D.version){
+    const idbV=await idbGet('_v').catch(()=>null);
+    if(!idbV||idbV<D.version){
+      if(D.photos&&D.photos.hero)   await idbSet('hero',   D.photos.hero).catch(()=>{});
+      if(D.photos&&D.photos.agence) await idbSet('agence', D.photos.agence).catch(()=>{});
+      if(D.players) await Promise.all(D.players.filter(p=>p.photo).map(p=>idbSet('player_'+p.id,p.photo).catch(()=>{})));
+      await idbSet('_v',D.version).catch(()=>{});
+    }
+  }
+  // Migration one-time : localStorage → IDB
+  for(const[ls,ik]of[['oa_hero_photo','hero'],['oa_ag_photo','agence']]){
+    const old=localStorage.getItem(ls);
+    if(old){try{await idbSet(ik,old);localStorage.removeItem(ls);}catch(e){}}
+  }
+  // Hero
+  const hp=await idbGet('hero').catch(()=>null);
+  const hpEl=document.getElementById('hero-photo');
+  if(hpEl){if(hp){hpEl.src=hp;hpEl.style.display='block';}else{hpEl.style.display='none';}}
+  // Agence
+  const ap=await idbGet('agence').catch(()=>null);
+  const agpEl=document.getElementById('ag-photo');
+  if(agpEl&&ap)agpEl.src=ap;
+  // Photos joueurs (migration p.photo → IDB + chargement cache)
+  let changed=false;
+  await Promise.all(players.map(async p=>{
+    let ph=await idbGet('player_'+p.id).catch(()=>null);
+    if(!ph&&p.photo){try{await idbSet('player_'+p.id,p.photo);}catch(e){}ph=p.photo;}
+    if(ph){photoCache['player_'+p.id]=ph;changed=true;}
+  }));
+  if(changed)renderPlayers(plFilter);
+}
+loadPhotosAsync();
+
+/* ── NAVBAR ── */
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>{
+  nav.classList.toggle('sticky',window.scrollY>50);
+  const ids=['agence','effectif','expertise','actus','rejoindre'];
+  let cur='';ids.forEach(id=>{const el=document.getElementById(id);if(el&&window.scrollY>=el.offsetTop-120)cur=id});
+  document.querySelectorAll('.nav-links a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+cur));
+},{passive:true});
+
+/* ── MOBILE ── */
+const burger=document.getElementById('burger'),mob=document.getElementById('mob');
+burger.addEventListener('click',()=>{burger.classList.toggle('open');mob.classList.toggle('open');document.body.style.overflow=mob.classList.contains('open')?'hidden':''});
+document.querySelectorAll('.mob-lnk,.mob .btn').forEach(a=>a.addEventListener('click',()=>{burger.classList.remove('open');mob.classList.remove('open');document.body.style.overflow=''}));
+
+/* ── COUNTERS ── */
+function runCounters(){
+  document.querySelectorAll('.counter').forEach(el=>{
+    const t=parseInt(el.dataset.t)||0,dur=1400,s=performance.now();
+    (function step(now){const p=Math.min((now-s)/dur,1),e=1-Math.pow(1-p,3);el.textContent=Math.floor(e*t);if(p<1)requestAnimationFrame(step);else el.textContent=t})(s);
+  });
+}
+new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){runCounters();e.target._cnt=true}})},{threshold:.5}).observe(document.querySelector('.hero-panel'));
+
+/* ── CURSOR ── */
+const cur=document.getElementById('cur'),curR=document.getElementById('cur-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=(mx-4)+'px';cur.style.top=(my-4)+'px'});
+(function a(){rx+=(mx-rx)*.11;ry+=(my-ry)*.11;curR.style.left=(rx-18)+'px';curR.style.top=(ry-18)+'px';requestAnimationFrame(a)})();
+document.querySelectorAll('a,button,.pl-card,.act-card,.exp-card,.val-row').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cur.style.transform='scale(2.5)';curR.style.transform='scale(1.5)'});
+  el.addEventListener('mouseleave',()=>{cur.style.transform='';curR.style.transform=''});
+});
+
+/* ── FORM ── */
+document.getElementById('ctForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  document.getElementById('ctForm').style.display='none';
+  document.getElementById('fOk').style.display='block';
+});
+
+/* ── NOTIF ── */
+function notif(msg,ok=true){const n=document.getElementById('notif');n.textContent=msg;n.style.background=ok?'var(--blue)':'#ef4444';n.classList.add('show');setTimeout(()=>n.classList.remove('show'),3200)}
+
+/* ── LOADER ── */
+window.addEventListener('load',()=>setTimeout(()=>document.getElementById('loader').classList.add('gone'),1800));
+
+/* ── SMOOTH SCROLL ── */
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'})}}));
+</script>
+</body>
+</html>
+
